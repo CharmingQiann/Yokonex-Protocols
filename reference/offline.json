@@ -1,0 +1,231 @@
+{
+  "scope": "7.4.8 Android 客户端静态复核。650、656、694、702 分别指 6.5.0、6.5.6、6.9.4、7.0.2。安装包未验证发布签名，656 为测试样本，702 文件标为 unsigned。仅用于对照。",
+  "method": "version 为不含小数点的版本号。start、end 表示 app-service.js 的 UTF-16 左闭右开区间。sha256 为原文的 UTF-8 摘要。28 个片段包含重复核对和数字误匹配。",
+  "scripts": [
+    {
+      "version": "748",
+      "module": "24b0",
+      "start": 1413044,
+      "end": 1443911,
+      "sha256": "1e4f79ca56cba3b6157ee7f423ed01c2d9a636952e563541ed56227cc04f1318"
+    },
+    {
+      "version": "748",
+      "module": "f039",
+      "start": 20489190,
+      "end": 20497781,
+      "sha256": "566990600f1b5286f82a9ac286266fd7e877d3ad584efe6ddef55546628a1b8d"
+    },
+    {
+      "version": "748",
+      "module": "5908",
+      "start": 12274971,
+      "end": 12276464,
+      "sha256": "daad44443af73a9dbddeb0a59c641eb203306e6b771d80506ead8db08a913dd5"
+    },
+    {
+      "version": "748",
+      "module": "a03a",
+      "start": 17142961,
+      "end": 17159062,
+      "sha256": "cc0dd0b6c2bbaafe4ca24d90d7af7174ead19cb662821d3d3eda94b1e5f9e6e5"
+    },
+    {
+      "version": "748",
+      "module": "5d53",
+      "start": 12403493,
+      "end": 12411233,
+      "sha256": "7f692f0927b7c08f49f213d0e27c071413b178551000be660b22486f5416feee"
+    },
+    {
+      "version": "748",
+      "module": "080e",
+      "start": 672008,
+      "end": 675682,
+      "sha256": "420c830c52b6b8044472748add9032b19d258fb56f76270c845e4effe3aaa4b5"
+    },
+    {
+      "version": "748",
+      "module": "aa2d",
+      "start": 18102639,
+      "end": 18104765,
+      "sha256": "b02f7498d1397fd1ce10b2c63ad9958d161157e1f74d4c5f81f6e62c6f3bc5a7"
+    },
+    {
+      "version": "748",
+      "module": "3b7c",
+      "start": 10734122,
+      "end": 10739457,
+      "sha256": "e6cd0b0c165eb31185e08f1fb3c333e0a800d5ad060ffe75bc729359515752b2"
+    },
+    {
+      "version": "748",
+      "module": "6063",
+      "start": 12484456,
+      "end": 12486042,
+      "sha256": "514734a6bbce7f73af52fa34c302623e10d4c99748d7ed9f263c4714b087addd"
+    },
+    {
+      "version": "748",
+      "module": "7eb9",
+      "start": 16015672,
+      "end": 16020528,
+      "sha256": "5020377605f85a7f45b103f55e939be25bfd70d62bba8c082e0bb70596f94138"
+    },
+    {
+      "version": "748",
+      "module": "3e5c",
+      "start": 10807966,
+      "end": 10820721,
+      "sha256": "bf3eabae46f4d008bf367d81022334e76c3f4fc7751884a1b6ba4702593bcc3a"
+    },
+    {
+      "version": "748",
+      "module": "8303",
+      "start": 16079098,
+      "end": 16081538,
+      "sha256": "1e347f90962ed8123ddef10c43ab2a6534466d2d35b623d8b0807991636c7c11"
+    },
+    {
+      "version": "748",
+      "module": "d693",
+      "start": 19654515,
+      "end": 19656621,
+      "sha256": "b5ee7c0708baa64406c8a122959938a8b18bfcd55608b10accba0a38163dafb8"
+    },
+    {
+      "version": "748",
+      "module": "44d5",
+      "start": 11645798,
+      "end": 11662477,
+      "sha256": "23c46a3edcc1767505204318cd92efb4fd13b097cdd19938ac3bd12581e3a1a9"
+    },
+    {
+      "version": "748",
+      "module": "53f3",
+      "start": 11897247,
+      "end": 11914212,
+      "sha256": "10208ea9922286ad9878e7b00bae5ceb92ca01e38be0cbe7ab71fc93c2017deb"
+    },
+    {
+      "version": "748",
+      "module": "1d2c",
+      "start": 1223800,
+      "end": 1248830,
+      "sha256": "70d8e6e1e82e644bf488a0cb6c2d4e3c06a7c12367c9ede325572e4b1cdd3081"
+    },
+    {
+      "version": "748",
+      "module": "a4ea",
+      "start": 17224329,
+      "end": 17227568,
+      "sha256": "454902de4ad71b3c4faa519a319fb3f150e7e1e22e1a00ce23c31b1c50383d39"
+    },
+    {
+      "version": "748",
+      "module": "0b540",
+      "start": 777437,
+      "end": 800430,
+      "sha256": "b6e1c832639e0a149c59b5fbf3ab49150bc93c50490e3f8d9ec3d80543110ea7"
+    },
+    {
+      "version": "748",
+      "module": "719e",
+      "start": 15724031,
+      "end": 15740821,
+      "sha256": "234e38b7a290ae9dbc138def2dec5b4ae912d36526474714d4a311b1f1d2e13c"
+    },
+    {
+      "version": "748",
+      "module": "7602",
+      "start": 15783574,
+      "end": 15798640,
+      "sha256": "bc2b00b6bdb010f013629d92256ee304ac88ebae82f5dfcd570fa62467670495"
+    },
+    {
+      "version": "748",
+      "module": "e753",
+      "start": 20282171,
+      "end": 20319536,
+      "sha256": "f9c33e9db18a6d83a899b53c4368548235a8274d545f9847b493180d772583ba"
+    },
+    {
+      "version": "650",
+      "module": "f2b4",
+      "start": 16570701,
+      "end": 16576144,
+      "sha256": "f25a1c89fc96d501be6822d1e9850cb0534b3938f283ee983ab4da7c5a85c436"
+    },
+    {
+      "version": "656",
+      "module": "f2b4",
+      "start": 16924587,
+      "end": 16930030,
+      "sha256": "5dd2e546bd811ea84b916cb90bf02d56884527ec81bbeb6c579fff9fe597832e"
+    },
+    {
+      "version": "694",
+      "module": "4512",
+      "start": 2569883,
+      "end": 2575854,
+      "sha256": "f4c73b77ac45a9fe1e1a40677e37e15c8d5ebf2aaa62fe1ccfaabf38ce00bbd9"
+    },
+    {
+      "version": "694",
+      "module": "409f",
+      "start": 2512498,
+      "end": 2521752,
+      "sha256": "f1426df4aa319428a2c545eff0af438718946b0b553652737cd04a47e30cff63"
+    },
+    {
+      "version": "694",
+      "module": "91b1",
+      "start": 4544108,
+      "end": 4549481,
+      "sha256": "0509ae75bac23b352e1ca784739444dd43661bae112f93b47abfa5e10be7d182"
+    },
+    {
+      "version": "702",
+      "module": "3952",
+      "start": 9722272,
+      "end": 9737287,
+      "sha256": "2052558bec69dc4c1b1c69c23c7ae943ba0ea8d988c0fbcd1aad1d3adf6cda5b"
+    },
+    {
+      "version": "702",
+      "module": "3a68",
+      "start": 9740422,
+      "end": 9745795,
+      "sha256": "f7d817bea8c70d475d478b2e5d3e1b763427204d90179c333a86dd1a7d39c6e8"
+    }
+  ],
+  "android": {
+    "classes3.dex": "bee1d3278b854443c1e6af8a398ef64acdba383f5133c843a682af1a781c33ea",
+    "reader": "JADX 1.5.6 simple，关闭常量替换。按分支交叉复核，未运行目标程序。",
+    "class": "com.yokonex.ble.NativeBleManager",
+    "methods": [
+      "operation",
+      "playbackPackets",
+      "enqueue",
+      "result",
+      "scheduledWrite",
+      "onMtuChanged",
+      "onServicesDiscovered"
+    ],
+    "queue": "GattQueue.add / discardStale / metrics / pump / finish"
+  },
+  "crossChecks": {
+    "24b0": "游戏 v3 的状态查询、订阅和事件筛选，与 31a2、a5f5、6063、17a2 对照",
+    "5908": "吸奶器首页的电量汇总，与 6fdc、3b7c 对照",
+    "3b7c": "分侧报告流的帧界与字段校验",
+    "6063": "游戏页最短字段和输出类型",
+    "650/656 f2b4、694 4512": "中控配置、分片辅助函数和状态通知",
+    "7eb9 / 3e5c": "3515 或 3516 命中较长数字，排除",
+    "S 24": "检查 7.4.8 主脚本 2713 个模块中数组或调用前两项的数字常量 36 与以 3624 / 3724 开头的字符串。c8f9 的 3724 是模块引用。未定位可靠组帧入口，未排除动态拼装。"
+  },
+  "productEvidence": {
+    "YS04": "智能锁盒充电款。原生 LockProtocol 将 YS03、YS04 放在同一分支。7.4.8 主脚本中的干电池和锂电池均为词典内容。",
+    "OKGSS101": "智能挂锁。协议 C 来自客户端。未据此推断 XB30S。",
+    "YS03": "心链锁。协议 B 来自客户端分组。"
+  }
+}

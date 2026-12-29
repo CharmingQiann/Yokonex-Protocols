@@ -1,0 +1,722 @@
+{
+  "apps": {
+    "7.4.8": {
+      "sha256": "c284b6426330910e3bab4312b4dc29d62532827d2faf1fa45686915d5907c427",
+      "scriptHashes": {
+        "app-service": "16f2196711a7fb97509e339235f8cd4a456d3b30dbabf664bd656cb2f952bff0",
+        "app-view": "960224201023d607dac8274aeb54c3e24f9f13b1a675ceab9746b086f810301c"
+      },
+      "classes3.dex": "bee1d3278b854443c1e6af8a398ef64acdba383f5133c843a682af1a781c33ea",
+      "classes4.dex": "2ca75925d9de7ff5ea46a49f519be5d81883b63f41869f11f5770d9dab7266a4"
+    },
+    "6.8.3": {
+      "sha256": "43ae6c943cf6525d278a0765337ac01d5277782f9707e004f066c1752e5534cc",
+      "scriptHashes": {
+        "app-service": "7239c62f01be48003512af928b02b1c3fa42b94867c53458d4bfe3af916d26a3",
+        "app-view": "99048d71c74b24dca6289c62f15e0bd2e328e2e92993b82c27d0c8470d9fa5e6"
+      }
+    },
+    "6.7.1": {
+      "sha256": "2497509b077e2c248e18b1f1a932c1d71d6661700db2faf3b2a8285b38235611",
+      "scriptHashes": {
+        "app-service": "5649eb85ad4222c86caca7f7e6598a4712fe837f8b5246afd0a2149218e8625b",
+        "app-view": "88274bd476b42b91efeed945ef0dc736922894fcc0744ddd5f72cee4e7c6abdc"
+      }
+    }
+  },
+  "resources": {
+    "7.4.8/app-service/6063": {
+      "span": [
+        12484456,
+        12486042
+      ],
+      "sha256": "514734a6bbce7f73af52fa34c302623e10d4c99748d7ed9f263c4714b087addd"
+    },
+    "7.4.8/app-service/f427": {
+      "span": [
+        20583414,
+        20605121
+      ],
+      "sha256": "1297b13266c6aa3b2db91ded78d2717d44a47f67acec809c4a58ce383a710916"
+    },
+    "7.4.8/app-service/ed43": {
+      "span": [
+        20407098,
+        20418407
+      ],
+      "sha256": "43adda178ac3d4f529b100f090a58f9ddb2ffb6751ad5b2b3858230faee48e41"
+    },
+    "7.4.8/app-service/08e0": {
+      "span": [
+        685826,
+        709680
+      ],
+      "sha256": "af647e9d3e94a5d609896b27df82867e137965af5df8a8194ef0adcec5d2151a"
+    },
+    "7.4.8/app-service/9bdd": {
+      "span": [
+        17039090,
+        17049908
+      ],
+      "sha256": "0fedfa3f1e62ee28f03a1c8f02e57a20fdb723650eae1c28503854aa84ae8043"
+    },
+    "7.4.8/app-service/a0bc": {
+      "span": [
+        17164629,
+        17168340
+      ],
+      "sha256": "ca2becc80dbf53985dba03ccffd12fc6aeea0fb905ef240ae4292ac205ca20c4"
+    },
+    "7.4.8/app-service/391a": {
+      "span": [
+        10658689,
+        10708486
+      ],
+      "sha256": "2c483ededd4bf8d6d31f98b39ab3591d882cf1bac5ab7e147ea54fd2fc5d019f"
+    },
+    "7.4.8/app-service/4253": {
+      "span": [
+        11566934,
+        11585163
+      ],
+      "sha256": "88cf8622574b73ebcebc04edfb29c5142afaaf5e3be69221c53966db881a0e82"
+    },
+    "7.4.8/app-service/cf66": {
+      "span": [
+        19448059,
+        19468112
+      ],
+      "sha256": "abd555f0b3f4e63c7ffa34ae9e575fcb0a49ba90bc938a7eb20b16cd569ffea6"
+    },
+    "7.4.8/app-service/a692": {
+      "span": [
+        17310374,
+        17332135
+      ],
+      "sha256": "cf174e3f057d0599542a76c0ceb799b9aaf666e8bd036ac5d3dbabd855220754"
+    },
+    "7.4.8/app-service/9032": {
+      "span": [
+        16812071,
+        16834876
+      ],
+      "sha256": "30be037767b7b19b0d504162092b1592f1b1cb49a295e8f3304af2ed4dab2685"
+    },
+    "7.4.8/app-service/3d81": {
+      "span": [
+        10773608,
+        10775913
+      ],
+      "sha256": "a273cc312b37d377c8a762d7b855abb8a6ab1466a3a20d97282bc2081669a32c"
+    },
+    "7.4.8/app-service/1cd0": {
+      "span": [
+        1221094,
+        1223554
+      ],
+      "sha256": "df980dc0d86100358ad53336713b83a5aef98f2baee771782fb26874b0587b35"
+    },
+    "7.4.8/app-service/7a63": {
+      "span": [
+        15869721,
+        15871414
+      ],
+      "sha256": "f5a326054d927d193090a1db2acc2d7a0fb9631e127c6a91a289117d48ac6e36"
+    },
+    "7.4.8/app-service/83d5": {
+      "span": [
+        16086747,
+        16093411
+      ],
+      "sha256": "41d849ed03c5bea15e47349567e3b976a40ce339475c238970a1e60200c2106d"
+    },
+    "7.4.8/app-service/9d3c": {
+      "span": [
+        17059677,
+        17065852
+      ],
+      "sha256": "43811bb8d42ff00021fc109e2c531fc3a396bf6b2b2fb9cc4e91ae9d06a695b1"
+    },
+    "7.4.8/app-service/896f": {
+      "span": [
+        16672197,
+        16679209
+      ],
+      "sha256": "fb801e1379bc7c236fed62ce23b1512766acdc035e9e53a9c36691047b596ad0"
+    },
+    "7.4.8/app-service/f9bc": {
+      "span": [
+        20751919,
+        20759965
+      ],
+      "sha256": "66d62739ea01cb6d6e120d124c550fdf2e35e83dbbae6b7fdf407d994273dc66"
+    },
+    "7.4.8/app-service/eee6": {
+      "span": [
+        20455760,
+        20456182
+      ],
+      "sha256": "e2abc62f88919477d76e8c4f280533ae88aa32fa48702c2c2b8a357311138ddc"
+    },
+    "7.4.8/app-service/2fa9": {
+      "span": [
+        1899265,
+        1901669
+      ],
+      "sha256": "a1fc64a2d162ec385b3ffb6d2e0c7cc7cd2ab3eca407e9301feddf0897c2a62b"
+    },
+    "7.4.8/app-service/6de5": {
+      "span": [
+        15609047,
+        15614325
+      ],
+      "sha256": "b73bad1899bfa45e258d5c36a36dc2d31fec508fd657943bf4376e6bcfa0fe89"
+    },
+    "7.4.8/app-service/31a7": {
+      "span": [
+        1990133,
+        1999624
+      ],
+      "sha256": "b2d19a1209bd9654b75459227c1a1e3547bc7405fc16717268259293df6fb8a2"
+    },
+    "7.4.8/app-service/18b4": {
+      "span": [
+        1036800,
+        1039962
+      ],
+      "sha256": "6353257f8d041e42731c2822efc51411a60ae544f24e760d532c803bda7b2142"
+    },
+    "7.4.8/app-service/1a97": {
+      "span": [
+        1160132,
+        1167929
+      ],
+      "sha256": "c5f2f5410c8a07db2da4108ee78160912b98f8e4780453e6512cbabf2fc79d12"
+    },
+    "7.4.8/app-service/3d98": {
+      "span": [
+        10775921,
+        10780808
+      ],
+      "sha256": "c4b044ae0215f2a02bdb05ad471f633c97f8aa086a0394cc8f5acbe16dd8f01e"
+    },
+    "7.4.8/app-service/08c1": {
+      "span": [
+        680893,
+        685818
+      ],
+      "sha256": "8ab3bdbe236b909a490d144d85d6db75550b630d23f80d062b49b30e8a0e3a4a"
+    },
+    "7.4.8/app-service/0248": {
+      "span": [
+        24524,
+        42054
+      ],
+      "sha256": "923a764b6ef132fcae85dbaea9bbe31e49e4199ec79ec94665894652712e37f3"
+    },
+    "7.4.8/app-service/325a": {
+      "span": [
+        2010937,
+        2016253
+      ],
+      "sha256": "1d8f22996b3b44c9d18b88b398dc8606caa7088dad607b2c3645cf8d135097e8"
+    },
+    "7.4.8/app-service/3512": {
+      "span": [
+        2038785,
+        2043965
+      ],
+      "sha256": "89ba080f02aed70a08b9291d5a4d27701d801c6869a769c50e33a8e173510e8d"
+    },
+    "7.4.8/app-service/6000": {
+      "span": [
+        12465445,
+        12476738
+      ],
+      "sha256": "f3e358bd8b3218315a4dfa30635081d593c836fdee982a53deab25476c119861"
+    },
+    "7.4.8/app-service/17a2": {
+      "span": [
+        993886,
+        1026406
+      ],
+      "sha256": "90a26331445753cab808ba50325a1dc866ec2e1f9aced0a7afe2f86b793963df"
+    },
+    "7.4.8/app-service/8dbf": {
+      "span": [
+        16761611,
+        16781024
+      ],
+      "sha256": "8acc78c2122ca45083a2cc222a735f36a4d20bfba8f4f53c4904d73fe5e9035c"
+    },
+    "7.4.8/app-service/a5f5": {
+      "span": [
+        17237352,
+        17260143
+      ],
+      "sha256": "d4ce757c1c6582883e7b94998cffba23c1f08f67f23eea9de8469460089a4354"
+    },
+    "7.4.8/app-service/a619": {
+      "span": [
+        17282819,
+        17310016
+      ],
+      "sha256": "b1225798564b8292a38915e2c077020402f263637558d212a97b57400fb29366"
+    },
+    "7.4.8/app-service/6e74": {
+      "span": [
+        15638230,
+        15653496
+      ],
+      "sha256": "2240c6d1e9b32c4a6ec1a59d1ebc1014a5f7ee213fcbf142a1ef7eacc5f67eff"
+    },
+    "7.4.8/app-service/72a1": {
+      "span": [
+        15742340,
+        15752480
+      ],
+      "sha256": "30820e311f9648fa1e4688ddbe7c7c3e65f7bee3b95f011c0f3e4b950ad1af4b"
+    },
+    "7.4.8/app-service/8d1b": {
+      "span": [
+        16737800,
+        16748684
+      ],
+      "sha256": "af329910c0a1a558592b60f1f4d68f746db7519e5ab88ba48722eb53acd461da"
+    },
+    "7.4.8/app-service/d671": {
+      "span": [
+        19644027,
+        19654509
+      ],
+      "sha256": "923a895739ff1dfc49228b7b315563f49b40e23d2d8080310ce59503dfac2135"
+    },
+    "7.4.8/app-service/0155": {
+      "span": [
+        11411,
+        23126
+      ],
+      "sha256": "c05f4235e0fdb23b83674b2114da70aaa2b7f0d2272981e60d8009e3fff43032"
+    },
+    "7.4.8/app-service/ba63": {
+      "span": [
+        18673863,
+        18684989
+      ],
+      "sha256": "a073000337f802a30f64636de5736da2c2b2973701a1aa5c383151f2daac49c9"
+    },
+    "7.4.8/app-service/3b7c": {
+      "span": [
+        10734122,
+        10739457
+      ],
+      "sha256": "e6cd0b0c165eb31185e08f1fb3c333e0a800d5ad060ffe75bc729359515752b2"
+    },
+    "7.4.8/app-service/b61f": {
+      "span": [
+        18573342,
+        18596543
+      ],
+      "sha256": "31a88e7280da4c2695ea04fd787df3af10def78d84128b547d2a3aad550283df"
+    },
+    "7.4.8/app-service/74c2": {
+      "span": [
+        15767003,
+        15772784
+      ],
+      "sha256": "c799e65c46eb4ef6c586010323fdcc1e6bef4920c004330f175948ff1af1c25e"
+    },
+    "6.8.3/app-service/409f": {
+      "span": [
+        2439471,
+        2448725
+      ],
+      "sha256": "83609cdac77113a858a2772db2c5ea863b8686b6a93a80e94bf3621ddc935f27"
+    },
+    "6.8.3/app-service/92f5": {
+      "span": [
+        4506717,
+        4509177
+      ],
+      "sha256": "51f86d47744dcbce1ef8835c7cb699d1849a7ebae77b6fc06e4531bd0c5779cb"
+    },
+    "6.8.3/app-service/a0ed": {
+      "span": [
+        4857126,
+        4860837
+      ],
+      "sha256": "211fe3c71456140c4f14c2cbd67cb4a8d0f22c898ce3353f8ce7210d00d76b2a"
+    },
+    "6.8.3/app-service/927a": {
+      "span": [
+        4488062,
+        4498544
+      ],
+      "sha256": "35a7ce6418aa88c8a8e409523bfb333c191339ae5b33f851e12da66b37b92df1"
+    },
+    "6.8.3/app-service/a629": {
+      "span": [
+        5098095,
+        5110742
+      ],
+      "sha256": "cfe0d952b37784570e947e3808c7b3c23c0ec119fd1f0b2916e0ac777a43d95a"
+    },
+    "6.8.3/app-service/9e02": {
+      "span": [
+        4802068,
+        4813999
+      ],
+      "sha256": "a08aa6d7cc3966b05d18979f9c3c520006527c6069a5ca0cf4f23e413003895d"
+    },
+    "6.8.3/app-service/a9ce": {
+      "span": [
+        5328308,
+        5341130
+      ],
+      "sha256": "2b2ed4e0360b514255e06f461cfcc28417dd6039afd5af6f587b6d2b5ddaba02"
+    },
+    "6.8.3/app-service/31f3": {
+      "span": [
+        1518100,
+        1537278
+      ],
+      "sha256": "58d9a3007c0434c075d09ab6e90a569b8ada888b99ed7b802fc0290725e5bd8a"
+    },
+    "6.8.3/app-service/4512": {
+      "span": [
+        2500084,
+        2506055
+      ],
+      "sha256": "9e00304d98ee8d97dcfce67fc44a282908e1a5071b87a83f3eb3ee2cf552e6f3"
+    },
+    "6.8.3/app-service/5a7d": {
+      "span": [
+        3405667,
+        3415045
+      ],
+      "sha256": "e017ead14acfadf1380f04cea7ee1f67e11f4e62beb8990347cd0826595ab2c0"
+    },
+    "6.8.3/app-service/0227": {
+      "span": [
+        19015,
+        25147
+      ],
+      "sha256": "6154b78d59ca11ab390268871b16455d407dd1d64d85916744780dab77d0ff1e"
+    },
+    "6.7.1/app-service/2b74": {
+      "span": [
+        1222910,
+        1232125
+      ],
+      "sha256": "72db3095f7f1209506f65ae31777924f74b180bc007c00d93a34df02706a1565"
+    },
+    "6.7.1/app-service/c603": {
+      "span": [
+        15565358,
+        15567818
+      ],
+      "sha256": "ec29baae4fcae1c5748e6e65f1e3a77e7c3744dac42364cb6eda9cf8293740cf"
+    },
+    "6.7.1/app-service/4c65": {
+      "span": [
+        2063637,
+        2067343
+      ],
+      "sha256": "4cfc88c8cf7174261dea9a595b578122ae35df05b5dcf9040da84b011ae9eb81"
+    },
+    "6.7.1/app-service/2d51": {
+      "span": [
+        1260127,
+        1270606
+      ],
+      "sha256": "5e11b121ef50b2cdb46712c4aaeeb5c03443b07c0b3f943302c18d7a91392a12"
+    },
+    "6.7.1/app-service/2077": {
+      "span": [
+        1124192,
+        1136829
+      ],
+      "sha256": "09746fc06b47429705c4dddb9382aed19d59da76e517cfc577eb9657818c1f19"
+    },
+    "6.7.1/app-service/50f2": {
+      "span": [
+        2163407,
+        2182551
+      ],
+      "sha256": "b27c0a57f8363dbb4835b2d729f44edbe5ad38b70c7a42ec7753ecb041b03072"
+    },
+    "6.7.1/app-service/63c2": {
+      "span": [
+        13474613,
+        13486399
+      ],
+      "sha256": "ff530539c1de0020d2478fe099cd6f3b2b3a1f133136f089644b2dcfeffcf780"
+    },
+    "6.7.1/app-service/7d8e": {
+      "span": [
+        13683757,
+        13693135
+      ],
+      "sha256": "d448b2bcb0614c41175565594519899618f78ab246828d1584d2d1a110b84806"
+    },
+    "6.7.1/app-service/bc24": {
+      "span": [
+        15036720,
+        15048996
+      ],
+      "sha256": "afcf524c29d4c93f75ade1e889f9778d0145582a080a6262cae9445cab538057"
+    },
+    "6.7.1/app-service/d3f0": {
+      "span": [
+        15701644,
+        15707776
+      ],
+      "sha256": "6154b78d59ca11ab390268871b16455d407dd1d64d85916744780dab77d0ff1e"
+    },
+    "6.7.1/app-service/f2b4": {
+      "span": [
+        17145167,
+        17151138
+      ],
+      "sha256": "9e00304d98ee8d97dcfce67fc44a282908e1a5071b87a83f3eb3ee2cf552e6f3"
+    },
+    "7.4.8/app-view/0303": {
+      "span": [
+        29019,
+        39920
+      ],
+      "sha256": "1acfd248ea4668fec54cfbedaef766e94231d7b76f2637149c194a0614878b9d"
+    },
+    "7.4.8/app-view/0519": {
+      "span": [
+        50333,
+        60355
+      ],
+      "sha256": "45aed817a98476656f1b76755af8588bd833c5d8c25bf4fbf28906b21a798bbf"
+    },
+    "7.4.8/app-view/44d5": {
+      "span": [
+        1103829,
+        1122045
+      ],
+      "sha256": "a539ea4428fc7dfe7c6a109d2a1b78cac3cded166e19f0fda7978d9360452d60"
+    },
+    "7.4.8/app-view/4b88": {
+      "span": [
+        1186211,
+        1208604
+      ],
+      "sha256": "10323b2e7bed0e4b605d6baed29c8fe378fd4e02fbce96bde94c3cd4c5c88f76"
+    },
+    "7.4.8/app-view/53f3": {
+      "span": [
+        1302356,
+        1321053
+      ],
+      "sha256": "dfac1c20df2f473acbaf9378305d51c4e142b0770b8406dc6fae224b8819c0bb"
+    },
+    "7.4.8/app-view/6769": {
+      "span": [
+        1622800,
+        1630449
+      ],
+      "sha256": "640952ba000718b9aecebae0ff4dfd02a4277e13e89035498a7b2a3b01f8d2be"
+    },
+    "7.4.8/app-view/70ae": {
+      "span": [
+        1708065,
+        1709834
+      ],
+      "sha256": "1b01ff4f6c9fd458654d5b649a91b4ff6b191e979664b33fa81bf2749870124c"
+    },
+    "7.4.8/app-view/7176": {
+      "span": [
+        1712349,
+        1721811
+      ],
+      "sha256": "5163c67a22489c60c2c3f14f17b1d2a6bd43009615a461feef976df975c50530"
+    },
+    "7.4.8/app-view/870f": {
+      "span": [
+        2004705,
+        2011286
+      ],
+      "sha256": "2c1ff1aa0874c76dfebd5dabb4889794eae0572edb9ff9f647bb22d473ab610d"
+    },
+    "7.4.8/app-view/8d51": {
+      "span": [
+        2068810,
+        2069456
+      ],
+      "sha256": "8292a89d0c6d699085eedc21272d9ba1c71744de28ff7602283a37c534fe9578"
+    },
+    "7.4.8/app-view/cecc": {
+      "span": [
+        2912806,
+        2928494
+      ],
+      "sha256": "b9e0994c5bcf500caea01946482825b1a214c55c914b59574dfe391ac75a8db6"
+    },
+    "7.4.8/app-view/fc35": {
+      "span": [
+        3649610,
+        3651565
+      ],
+      "sha256": "59da229cb5183b5d3b86c2680ec2e5c0ffa268a3fcd0140aad5950dc3f21aef1"
+    },
+    "6.8.3/app-view/ccdb": {
+      "span": [
+        1859498,
+        1860144
+      ],
+      "sha256": "994236e3368081a637d95dc5e899f82017a76135c2b64abf35c9acb590374843"
+    },
+    "6.8.3/app-view/cdea": {
+      "span": [
+        1862902,
+        1869483
+      ],
+      "sha256": "5b4bc7cc0f6f4697ba3d32cc9223e8e042381e551f33ba0b63fe6c267e61e6fd"
+    },
+    "6.7.1/app-view/1d7f": {
+      "span": [
+        310727,
+        311373
+      ],
+      "sha256": "994236e3368081a637d95dc5e899f82017a76135c2b64abf35c9acb590374843"
+    },
+    "6.7.1/app-view/de46": {
+      "span": [
+        1859686,
+        1866267
+      ],
+      "sha256": "8b14ba2d93f10513d97a8052a5230165d709d2fabfc8826b1b38ba13ee1b5117"
+    },
+    "7.4.8/app-service/1734": {
+      "span": [
+        978492,
+        979590
+      ],
+      "sha256": "6ba24f6e8d8e40a0f04de8dcecdb797f4e851fd20522330d5347e6c6f7b10bd9"
+    },
+    "7.4.8/app-service/1a0b": {
+      "span": [
+        1069026,
+        1160124
+      ],
+      "sha256": "84aed2ca1d1640f8892057f834d6ce7745fbfac2320a74ed41b82a851d15d34a"
+    },
+    "7.4.8/app-service/2715": {
+      "span": [
+        1485966,
+        1492309
+      ],
+      "sha256": "57722b3a268df733e2ec12d1ba137e0449dcf760d06a997c2df31ec6949947ab"
+    },
+    "7.4.8/app-service/31a2": {
+      "span": [
+        1959795,
+        1990125
+      ],
+      "sha256": "d89ca9759765275ccbc8ed2e89d94954c2cb64b9c14dd88fc0b5322bf5699670"
+    },
+    "7.4.8/app-service/31ca": {
+      "span": [
+        1999632,
+        2002294
+      ],
+      "sha256": "3f3795ecbc3f43dfa776e17a911f25c3025d517d7ae156c90962e3a62b9f2a95"
+    },
+    "7.4.8/app-service/3dbb": {
+      "span": [
+        10781439,
+        10801799
+      ],
+      "sha256": "977e48b3b935686cb17f7d94eba397f69ab8c2cfadc23e18530faf93be212b56"
+    },
+    "7.4.8/app-service/40bb": {
+      "span": [
+        11525940,
+        11540507
+      ],
+      "sha256": "38890626533095f175dad569b794a0a3b9e8133d1b8589e45b6e5f1dcc0d3f4e"
+    },
+    "7.4.8/app-service/6a29": {
+      "span": [
+        15258301,
+        15555499
+      ],
+      "sha256": "74bcf3fa5b53b8a2208ef4fda878b964603b23a9d0cc5e375cbaf95f2a14c661"
+    },
+    "7.4.8/app-service/6d3a": {
+      "span": [
+        15582843,
+        15593809
+      ],
+      "sha256": "c35045ddfa4cb53014c7431aef3c6d7a09a7d1db8ff6dec7e63cba3727f0b5bd"
+    },
+    "7.4.8/app-service/6de0": {
+      "span": [
+        15594852,
+        15609039
+      ],
+      "sha256": "59ecff196b29e1a10d2da26989ade97897dbf68cc70d2bc6dc21d53722cebf2d"
+    },
+    "7.4.8/app-service/6fdc": {
+      "span": [
+        15667005,
+        15680501
+      ],
+      "sha256": "03a9944160daf3f7f96aff2f58e7bff8c788ddb9d0a2e18999b606b860e0a910"
+    },
+    "7.4.8/app-service/744c": {
+      "span": [
+        15762846,
+        15763737
+      ],
+      "sha256": "80f3b96221f0b3ce1641f692b4697f86ab5c9f097ee5f0ca44455fd1fc061d9e"
+    },
+    "7.4.8/app-service/7cd1": {
+      "span": [
+        15969392,
+        15986878
+      ],
+      "sha256": "f0fd3106a24b82f60aa9df3eed0e1536b4b7cee888ad0ed09160b7b4c872636a"
+    },
+    "7.4.8/app-service/c738f": {
+      "span": [
+        19029249,
+        19030642
+      ],
+      "sha256": "425df09ba199482dd5487e47f5a35482f4cded78862b6fc86cf1f5baae4c90a1"
+    },
+    "7.4.8/app-service/d39d": {
+      "span": [
+        19564654,
+        19580736
+      ],
+      "sha256": "a2e2858af3cfbce4350b4797fe42b4221ac7217799da6f0be9e43d35bcaf5424"
+    },
+    "7.4.8/app-service/df8f": {
+      "span": [
+        19803174,
+        19810249
+      ],
+      "sha256": "2705b26577785d0ee3df91f250930936e6509256b729c11f5ce5618c6d965a04"
+    },
+    "7.4.8/app-service/f61c": {
+      "span": [
+        20680382,
+        20682358
+      ],
+      "sha256": "d454c5b41fed738a1d9c5689eca9183e6cdae004dd32c4db6cbb958cd1260035"
+    }
+  },
+  "base": "assets/apps/__UNI__02A710B/www/",
+  "spanUnit": "UTF-16 code units, half-open [start,end)",
+  "native": [
+    "classes3.dex / com.yokonex.ble / BleWritePolicy.apply, GattQueue.Operation, NativeBleManager.writePolicy",
+    "classes4.dex / uni.uucoder.io.uniplugin_nrf_dfu.NrfDfuWxModule",
+    "classes4.dex / no.nordicsemi.android.dfu / DfuBaseService, internal.ArchiveInputStream"
+  ]
+}

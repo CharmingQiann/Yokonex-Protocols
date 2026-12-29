@@ -1,0 +1,2419 @@
+{
+  "app": "7.4.8",
+  "direction": "App → BLE",
+  "offsetBase": 0,
+  "byteOrder": "big-endian for multibyte numbers unless stated",
+  "format": {
+    "sum": "SUM8 已计入长度",
+    "raw": "按该入口实际字节数",
+    "pad16": "补零至 16 B",
+    "enc16": "加密前 16 B，字段为应用侧布局",
+    "opaque": "已授权的服务端包，内部视为不透明"
+  },
+  "recordCount": 64,
+  "groups": {
+    "LOCK": {
+      "title": "智能锁",
+      "modules": [
+        "6e74",
+        "72a1",
+        "8dbf",
+        "e17d",
+        "0155",
+        "8d1b",
+        "b552"
+      ],
+      "records": [
+        {
+          "profile": "签名授权锁",
+          "command": "设备状态查询",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "36 10 40"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "72a1",
+          "notes": "响应 36 40，共 10 B。连接初始化及操作结果复核都使用此查询。",
+          "broadcastNames": [
+            "YCY-LOCK-01",
+            "YCY-LOCK-02"
+          ]
+        },
+        {
+          "profile": "签名授权锁",
+          "command": "电量查询",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "36 10 11"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "72a1",
+          "notes": "响应 36 11，共 4 B。",
+          "broadcastNames": [
+            "YCY-LOCK-01",
+            "YCY-LOCK-02"
+          ]
+        },
+        {
+          "profile": "签名授权锁",
+          "command": "获取会话信息",
+          "bytes": 3,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "36 02"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "72a1",
+          "notes": "响应 25 B。偏移 2–7 是设备标识，8–23 为本次会话随机数，24 为校验。",
+          "broadcastNames": [
+            "YCY-LOCK-01",
+            "YCY-LOCK-02"
+          ]
+        },
+        {
+          "profile": "签名授权锁",
+          "command": "服务端授权操作",
+          "bytes": 90,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "36 41"
+            },
+            {
+              "offset": 2,
+              "width": 6,
+              "meaning": "设备标识，与当前连接对应"
+            },
+            {
+              "offset": 8,
+              "width": 16,
+              "meaning": "本次会话随机数"
+            },
+            {
+              "offset": 24,
+              "width": 1,
+              "meaning": "操作类型，所见客户端检查 01"
+            },
+            {
+              "offset": 25,
+              "width": 64,
+              "meaning": "服务端签发的授权数据，作为整体透传，内部格式未证实"
+            },
+            {
+              "offset": 89,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "72a1",
+          "notes": "服务端下发 180 个十六进制字符。App 仅校验外层字段并转发，响应 27 B。SUM8 不是授权凭据。",
+          "broadcastNames": [
+            "YCY-LOCK-01",
+            "YCY-LOCK-02"
+          ]
+        },
+        {
+          "profile": "协议 A / B / C",
+          "command": "token_packet",
+          "bytes": 16,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 16,
+              "meaning": "服务端生成的完整二进制包，32 个十六进制字符转 16 B"
+            }
+          ],
+          "format": "opaque",
+          "source": "8d1b",
+          "notes": "等待验证应答。无额外 SUM8。",
+          "broadcastNames": [
+            "YISKJ-SM-K",
+            "YS03",
+            "YS04",
+            "OKGSS101",
+            "XB30S"
+          ]
+        },
+        {
+          "profile": "协议 A / B / C",
+          "command": "lock_packet",
+          "bytes": 16,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 16,
+              "meaning": "服务端生成的完整二进制包，32 个十六进制字符转 16 B"
+            }
+          ],
+          "format": "opaque",
+          "source": "8d1b",
+          "notes": "操作结果待确认。无额外 SUM8。",
+          "broadcastNames": [
+            "YISKJ-SM-K",
+            "YS03",
+            "YS04",
+            "OKGSS101",
+            "XB30S"
+          ]
+        },
+        {
+          "profile": "协议 A / B / C",
+          "command": "battery_packet",
+          "bytes": 16,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 16,
+              "meaning": "服务端生成的完整二进制包，32 个十六进制字符转 16 B"
+            }
+          ],
+          "format": "opaque",
+          "source": "8d1b",
+          "notes": "可选电量通知。无额外 SUM8。",
+          "broadcastNames": [
+            "YISKJ-SM-K",
+            "YS03",
+            "YS04",
+            "OKGSS101",
+            "XB30S"
+          ]
+        }
+      ],
+      "notes": [
+        [
+          "调用路径",
+          "6e74 先分流。签名授权锁使用 72a1。其余五个名称在 8dbf 的 start_lock_session / run_lock_action 路径交给 8d1b 的 createServerLockClient。该入口禁止直接写入自组锁指令。协议名 server_aes_v1，连接和账号变化使会话失效。绑定等非动作场景不发送授权动作包。"
+        ],
+        [
+          "服务端托管字段",
+          "lock_protocol 是方案标记，lock_session 是本次会话标识（48 个小写十六进制字符），expires_in 按秒计，App 等待上限取 120 秒。device.name、device.mac 需匹配当前设备。通知按连接、服务和特征筛选，只接收 16 B，重复包去重后交服务端确认。ready 表示会话就绪，battery 是 0–100 的整数。"
+        ],
+        [
+          "时间与错误",
+          "服务端托管路径首次请求前等待约 2 秒，验证写入和确认合计限时 12 秒。仅特定 10007 写失败、未取消且未收到数据时，250 ms 后最多补一次验证请求。空闲 180 秒断开。动作写入完成只能说明已发送。"
+        ],
+        [
+          "原生实现与在线路径",
+          "classes3.dex 的 LockProtocol 还保留三族 16 B 容器。原生解析器识别的会话回复前缀与 4 B 字段起点为 A 类 AF 0F D0 02 / 4，B 类 81 00 / 2，C 类 06 02 / 3。电量前缀见下文。原生类存在不证明当前入口在本地构造服务器授权包。没有服务端源码或经授权的实机回执，无法确定托管包的全部内部字段。"
+        ],
+        [
+          "官方产品名称与协议分组",
+          "YS03 为心链锁（协议 B），YS04 为智能锁盒充电款（协议 B），OKGSS101 为智能挂锁（协议 C）。智能锁盒电池款的广播名和协议分组待核实。\n协议 A｜YISKJ-SM-K。协议 B｜YS03、YS04。协议 C｜OKGSS101、XB30S。这些字母是本资料按原生协议实现划分的组别。YCY-LOCK-01 和 YCY-LOCK-02 走单独的签名授权路径。\n原生 LockProtocol 将 YS03 与 YS04 放在同一分支，e17d 仅对 YS04 过滤含 FF12 的服务。应用的协议分组相同，连接处理仍有差别。心链锁与智能锁盒充电款共用协议 B，因此不能按协议分组推断商品名。YISKJ-SM-K 和 XB30S 的商品名待确认。7.4.8 主脚本中的挂锁词条来自通用词典，锁盒商品文案没有绑定广播名。YS04 的升级配置也未指明外形。"
+        ],
+        [
+          "可由客户端区分的结果",
+          "签名授权锁的 36 41 回执需要关联当次操作。72a1 会同时检查设备、连接、服务、通知特征、会话与操作类型。结果 00 是已下发待确认，01 是应用显示成功。单独看到任意一条回复都不能证实机械位置。\n36 40 只有在状态复核分支发现状态 02 被判为成功。36 13 通过 5 B 长度和 SUM8 检查后只保留命令类型。不能参照电击器或吸奶器，把偏移 2–3 命名成版本号。\n另外三族的 16 B 通知由服务端解释。8d1b 将无回复、非完整回复、已收但未获有效确认、服务端验证超时分别处理。它们是客户端诊断状态，并非锁体错误码。服务端签发结构待确认。"
+        ]
+      ]
+    },
+    "ELE": {
+      "title": "电击器",
+      "modules": [
+        "a619",
+        "17a2",
+        "df8f",
+        "96e8",
+        "8dbf",
+        "e17d",
+        "9df2",
+        "7a63",
+        "31a2",
+        "a5f5",
+        "1734",
+        "6063"
+      ],
+      "records": [
+        {
+          "profile": "一代规范",
+          "command": "通道设置",
+          "bytes": 10,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 11"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "通道 01 A、02 B、03 AB"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "开关 00 / 01"
+            },
+            {
+              "offset": 4,
+              "width": 2,
+              "meaning": "强度原码（大端），0 为关闭，非零编码 1–276"
+            },
+            {
+              "offset": 6,
+              "width": 1,
+              "meaning": "固定模式 01–10，11 自定义"
+            },
+            {
+              "offset": 7,
+              "width": 1,
+              "meaning": "频率 1–100 Hz，固定模式填 00"
+            },
+            {
+              "offset": 8,
+              "width": 1,
+              "meaning": "脉宽 0–100 μs，固定模式填 00"
+            },
+            {
+              "offset": 9,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "E1 p.2",
+          "notes": "关闭时后面的强度和模式不参与解释。普通控制路径还存在短帧。",
+          "broadcastNames": [
+            "YYC-DJ",
+            "YCY-DJ"
+          ]
+        },
+        {
+          "profile": "二代",
+          "command": "双通道固定模式",
+          "bytes": 10,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "35 11 01"
+            },
+            {
+              "offset": 3,
+              "width": 2,
+              "meaning": "A 强度原码（大端），0 为关闭，非零编码 1–276"
+            },
+            {
+              "offset": 5,
+              "width": 1,
+              "meaning": "A 固定模式 01–10"
+            },
+            {
+              "offset": 6,
+              "width": 2,
+              "meaning": "B 强度原码（大端），0 为关闭，非零编码 1–276"
+            },
+            {
+              "offset": 8,
+              "width": 1,
+              "meaning": "B 固定模式 01–10"
+            },
+            {
+              "offset": 9,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "E2 p.2 / 17a2",
+          "notes": "A、B 同帧，偏移 2 是模式选择。",
+          "broadcastNames": [
+            "YYC-DJV2",
+            "YYC-DJ-V2",
+            "YCY-DJ"
+          ]
+        },
+        {
+          "profile": "二代",
+          "command": "双通道实时模式",
+          "bytes": 12,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "35 11 02"
+            },
+            {
+              "offset": 3,
+              "width": 2,
+              "meaning": "A 强度原码（大端），0 为关闭，非零编码 1–276"
+            },
+            {
+              "offset": 5,
+              "width": 1,
+              "meaning": "A 频率 1–100 Hz"
+            },
+            {
+              "offset": 6,
+              "width": 1,
+              "meaning": "A 脉宽 0–100 μs"
+            },
+            {
+              "offset": 7,
+              "width": 2,
+              "meaning": "B 强度原码（大端），0 为关闭，非零编码 1–276"
+            },
+            {
+              "offset": 9,
+              "width": 1,
+              "meaning": "B 频率 1–100 Hz"
+            },
+            {
+              "offset": 10,
+              "width": 1,
+              "meaning": "B 脉宽 0–100 μs"
+            },
+            {
+              "offset": 11,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "E2 p.2 / a619 / BleControl",
+          "notes": "未使用通道的强度为零，其余字节随入口而异。",
+          "broadcastNames": [
+            "YYC-DJV2",
+            "YYC-DJ-V2",
+            "YCY-DJ"
+          ]
+        },
+        {
+          "profile": "二代",
+          "command": "频率表",
+          "bytes": null,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "35 11 03"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "通道 01 A、02 B"
+            },
+            {
+              "offset": 4,
+              "width": 2,
+              "meaning": "强度原码（大端），0 为关闭，非零编码 1–276"
+            },
+            {
+              "offset": 6,
+              "width": "2 × N",
+              "meaning": "逐点存放频率、脉宽，各 1 B。频率 1–100 Hz，脉宽 0–100 μs"
+            },
+            {
+              "offset": "末位",
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "E2 p.3 / 9df2 / a619",
+          "notes": "总长 7 + 2N B，不单列点数。普通页最多 100 点，游戏能力表另列 30 点，不能当成统一上限。",
+          "broadcastNames": [
+            "YYC-DJV2",
+            "YYC-DJ-V2",
+            "YCY-DJ"
+          ]
+        },
+        {
+          "profile": "一、二代规范",
+          "command": "马达",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 12"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "马达状态 00 关、01 开、11 / 12 / 13 预设 1 / 2 / 3"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "E1 pp.2–4 / E2 pp.3–5",
+          "notes": "这里列官方格式。具体写入入口见下方长度说明。",
+          "broadcastNames": [
+            "YYC-DJ",
+            "YYC-DJV2",
+            "YYC-DJ-V2",
+            "YCY-DJ"
+          ]
+        },
+        {
+          "profile": "一、二代规范",
+          "command": "计步",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 13"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "00 关闭、01 开启、02 清零、03 暂停、04 恢复"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "E1 pp.2–4 / E2 pp.3–5",
+          "notes": "这里列官方格式。具体写入入口见下方长度说明。",
+          "broadcastNames": [
+            "YYC-DJ",
+            "YYC-DJV2",
+            "YYC-DJ-V2",
+            "YCY-DJ"
+          ]
+        },
+        {
+          "profile": "一、二代规范",
+          "command": "角度",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 14"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "00 关闭、01 开启"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "E1 pp.2–4 / E2 pp.3–5",
+          "notes": "这里列官方格式。具体写入入口见下方长度说明。",
+          "broadcastNames": [
+            "YYC-DJ",
+            "YYC-DJV2",
+            "YYC-DJ-V2",
+            "YCY-DJ"
+          ]
+        },
+        {
+          "profile": "一、二代规范",
+          "command": "查询",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 71"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "01 A、02 B、03 马达、04 电量、05 步数、06 运动"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "E1 pp.2–4 / E2 pp.3–5",
+          "notes": "这里列官方格式。具体写入入口见下方长度说明。",
+          "broadcastNames": [
+            "YYC-DJ",
+            "YYC-DJV2",
+            "YYC-DJ-V2",
+            "YCY-DJ"
+          ]
+        },
+        {
+          "profile": "灯光扩展",
+          "command": "设置灯",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 15"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "00 关、01 开"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "7a63 / 8dbf",
+          "notes": "适用性取决于型号和固件。",
+          "broadcastNames": [
+            "YYC-DJV2",
+            "YYC-DJ-V2",
+            "YCY-DJ"
+          ]
+        },
+        {
+          "profile": "灯光扩展",
+          "command": "查询灯",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "35 71 07"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "8dbf / 17a2",
+          "notes": "应答同前缀，长度 5 B。",
+          "broadcastNames": [
+            "YYC-DJV2",
+            "YYC-DJ-V2",
+            "YCY-DJ"
+          ]
+        },
+        {
+          "profile": "普通页",
+          "command": "版本探测",
+          "bytes": 5,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 4,
+              "meaning": "36 13 00 00"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "8dbf",
+          "notes": "末字节 35。两个 00 是固定占位，具体含义未知。",
+          "broadcastNames": [
+            "YYC-DJV2",
+            "YYC-DJ-V2",
+            "YCY-DJ"
+          ]
+        },
+        {
+          "profile": "游戏入口",
+          "command": "连接探测",
+          "bytes": 5,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 4,
+              "meaning": "35 13 00 00"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "17a2",
+          "notes": "末字节 48。与普通页首字节不同。未验证固件如何解释。",
+          "broadcastNames": [
+            "YYC-DJV2",
+            "YYC-DJ-V2"
+          ]
+        },
+        {
+          "profile": "一代普通页",
+          "command": "实时输出短格式",
+          "bytes": 9,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 11"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "通道 01 或 02"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "开关 01"
+            },
+            {
+              "offset": 4,
+              "width": 2,
+              "meaning": "强度原码（大端），0 为关闭，非零编码 1–276"
+            },
+            {
+              "offset": 6,
+              "width": 1,
+              "meaning": "自定义 11"
+            },
+            {
+              "offset": 7,
+              "width": 1,
+              "meaning": "频率 1–100 Hz"
+            },
+            {
+              "offset": 8,
+              "width": 1,
+              "meaning": "脉宽 0–100 μs"
+            }
+          ],
+          "format": "raw",
+          "source": "a619 / 8dbf / BleControl",
+          "notes": "观察到的写入参数为 9 B，未附规范尾字节。",
+          "broadcastNames": [
+            "YYC-DJ",
+            "YCY-DJ"
+          ]
+        },
+        {
+          "profile": "一代普通页",
+          "command": "关闭短格式",
+          "bytes": 8,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 11"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "通道选择"
+            },
+            {
+              "offset": 3,
+              "width": 5,
+              "meaning": "固定为零"
+            }
+          ],
+          "format": "raw",
+          "source": "a619 / BleControl",
+          "notes": "8 B 是该路径的序列化长度，不代表所有固件都接收。",
+          "broadcastNames": [
+            "YYC-DJ",
+            "YCY-DJ"
+          ]
+        }
+      ],
+      "notes": [
+        [
+          "校验按路径判断",
+          "8dbf.L 只在二代标记有效、前缀和长度匹配时自动追加 SUM8。17a2 的游戏设置中，35 71 04、35 13 01、35 13 02 直接写 3 B。灯查询与灯设置写 4 B。游戏的其他动作可由上游自行附校验。不要对已经带尾字节的记录再补一次。"
+        ],
+        [
+          "界面数值与设备数值",
+          "界面等级 x 的范围为 0–180。普通模式一代取 round(276 × x / 180)，二代的非零值取 floor(5 + 271 × (max(1,x) − 1) / 179)，零保持零。柔和分支直接取整。原码没有电流单位，编码范围不能作为人体使用依据。"
+        ],
+        [
+          "YCY-DJ 要按连接来源判断",
+          "普通页 a619 把 YCY-DJ 标为二代。游戏里有两条入口，需要先看连接来自哪里。\n游戏直接扫描｜17a2 的 _register 保存原始设备名。YCY-DJ 不含 V2，依该标识进入 game-v1，不进入该页 V2 灯光分支。\n复用普通页连接｜31a2 构造共享连接，1734.read 将已连接且标记为二代的设备统一返回为 YYC-DJ-V2。17a2.refreshShared 在尚未登记同一设备、且有可用名额时采用该别名，后续按 game-v2 处理。已有的同 ID 记录不会被自动改名。\n游戏连接回传｜1734.publish 在普通页还没有连接时同步设备。除 YYC-DJ 外都写入二代标记。排查时要分别记录广播名、游戏登记名和普通页标记。"
+        ],
+        [
+          "灯和运动通知",
+          "普通页 7a63 需要已连接、二代标记和固件信息。发送后若仍在等待，约 200 ms 查询灯状态。2500 ms 未完成则结束等待并再查一次。游戏入口还要求登记名含 V2，固件可来自当前记录或同一设备的共享记录。这是软件判断，没有确认硬件最低版本。\n17a2 对 35 71 06 要求 16 B 与 SUM8，六个轴全是有符号 16 位大端数。例：FF FE 表示 −2。普通页 8dbf 用前三轴计算动作量。它的标量不能替代六轴数据。游戏状态解析器 6063 对 35 71 通知先要求至少 5 B 且 SUM8 正确，步数至少 6 B。"
+        ]
+      ]
+    },
+    "OS": {
+      "title": "跳蛋与飞机杯",
+      "modules": [
+        "380d",
+        "8748",
+        "2437",
+        "df8f",
+        "8dbf",
+        "e17d",
+        "a5f5",
+        "04de",
+        "31a7",
+        "6de5",
+        "3d98",
+        "6063",
+        "744c"
+      ],
+      "records": [
+        {
+          "profile": "官方通用",
+          "command": "设备信息查询",
+          "bytes": 3,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 10"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "T p.2",
+          "notes": "规范查询长 3 B，应答长 10 B。",
+          "broadcastNames": [
+            "YS-TD-01",
+            "YS-TD-02",
+            "YS-TD-03",
+            "YCY-FJB-01",
+            "YCY-FJB-02",
+            "YCY-PJ-01",
+            "YCY-FJB-03",
+            "YCY-FJB-03-DJ"
+          ]
+        },
+        {
+          "profile": "官方通用",
+          "command": "固定模式",
+          "bytes": 5,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 11"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "位掩码，位 0、1、2 对应 A、B、C"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "00 停止，否则为模式序号，受查询结果限制"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "T p.3",
+          "notes": "官方定义。未在所核普通页确认所有型号都有该入口。",
+          "broadcastNames": [
+            "YS-TD-01",
+            "YS-TD-02",
+            "YS-TD-03",
+            "YCY-FJB-01",
+            "YCY-FJB-02",
+            "YCY-PJ-01",
+            "YCY-FJB-03",
+            "YCY-FJB-03-DJ"
+          ]
+        },
+        {
+          "profile": "官方通用",
+          "command": "三路实时值",
+          "bytes": 6,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 12"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "A / d1 等级"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "B / d2 等级"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "C / d3 等级"
+            },
+            {
+              "offset": 5,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "T p.3",
+          "notes": "各路 0–20，0 关闭。电量 35 13 01 见上报表。",
+          "broadcastNames": [
+            "YS-TD-01",
+            "YS-TD-02",
+            "YS-TD-03",
+            "YCY-FJB-01",
+            "YCY-FJB-02",
+            "YCY-PJ-01",
+            "YCY-FJB-03",
+            "YCY-FJB-03-DJ"
+          ]
+        },
+        {
+          "profile": "TD / FJB-01 / FJB-02",
+          "command": "信息查询",
+          "bytes": 16,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 10"
+            },
+            {
+              "offset": 2,
+              "width": 3,
+              "meaning": "占位零"
+            },
+            {
+              "offset": 5,
+              "width": 11,
+              "meaning": "补 00 至 16 B"
+            }
+          ],
+          "format": "pad16",
+          "source": "380d / 8748",
+          "notes": "有效内容后填零，无独立 SUM8。",
+          "broadcastNames": [
+            "YS-TD-01",
+            "YS-TD-02",
+            "YS-TD-03",
+            "YCY-FJB-01",
+            "YCY-FJB-02"
+          ]
+        },
+        {
+          "profile": "TD / FJB-01 / FJB-02",
+          "command": "实时控制",
+          "bytes": 16,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 12"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "A / d1 等级"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "B / d2 等级"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "C / d3 等级"
+            },
+            {
+              "offset": 5,
+              "width": 11,
+              "meaning": "补 00 至 16 B"
+            }
+          ],
+          "format": "pad16",
+          "source": "380d / 8748",
+          "notes": "有效内容后填零，无独立 SUM8。 三路归零是该路径的停止表示。",
+          "broadcastNames": [
+            "YS-TD-01",
+            "YS-TD-02",
+            "YS-TD-03",
+            "YCY-FJB-01",
+            "YCY-FJB-02"
+          ]
+        },
+        {
+          "profile": "PJ-01",
+          "command": "信息查询",
+          "bytes": 5,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 10"
+            },
+            {
+              "offset": 2,
+              "width": 3,
+              "meaning": "占位零"
+            }
+          ],
+          "format": "raw",
+          "source": "8748 / 2437",
+          "notes": "只保留 5 B，不追加 SUM8。",
+          "broadcastNames": [
+            "YCY-PJ-01"
+          ]
+        },
+        {
+          "profile": "PJ-01",
+          "command": "实时控制",
+          "bytes": 5,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 12"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "A / d1 等级"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "B / d2 等级"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "C / d3 等级"
+            }
+          ],
+          "format": "raw",
+          "source": "8748 / 2437",
+          "notes": "只保留 5 B，不追加 SUM8。 三路归零是该路径的停止表示。",
+          "broadcastNames": [
+            "YCY-PJ-01"
+          ]
+        },
+        {
+          "profile": "FJB-03 / 03-DJ",
+          "command": "信息查询",
+          "bytes": 6,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 10"
+            },
+            {
+              "offset": 2,
+              "width": 3,
+              "meaning": "占位零"
+            },
+            {
+              "offset": 5,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "8748 / df8f",
+          "notes": "第五个字节之后另附 SUM8。",
+          "broadcastNames": [
+            "YCY-FJB-03",
+            "YCY-FJB-03-DJ"
+          ]
+        },
+        {
+          "profile": "FJB-03 / 03-DJ",
+          "command": "实时控制",
+          "bytes": 6,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 12"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "A / d1 等级"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "B / d2 等级"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "C / d3 等级"
+            },
+            {
+              "offset": 5,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "8748 / df8f",
+          "notes": "第五个字节之后另附 SUM8。 三路归零是该路径的停止表示。",
+          "broadcastNames": [
+            "YCY-FJB-03",
+            "YCY-FJB-03-DJ"
+          ]
+        }
+      ],
+      "notes": [
+        [
+          "型号决定编码",
+          "TD 与 F2 普通页取各路绝对值并限制到 20。F1 第一通道反向时，编码为 20 加绝对等级，最大 40。第二通道输入不超过 5 时映射为 0，6–7 映射为 1，8–20 保持，关闭该功能时固定为 0。第三通道按绝对等级处理。字段存在不保证硬件安装了对应马达。"
+        ],
+        [
+          "初始化与反馈",
+          "2437 的原生初始化延迟约 1 秒后查询信息。普通页停用时还存在约 500 ms 后重复归零的分支。35 10 回复里 4–6 是模式数量，不是当前等级。35 14 用于驱动播放节拍，尾部未定义。"
+        ],
+        [
+          "35 14 在客户端的实际用途",
+          "三版主程序在 TD 和 FJB 通知路径都按 35 14 前缀触发播放节拍。6.7.1 的 2b74 和 6.8.3 的 409f 还在通用分支记录最后心跳时刻。7.4.8 的 8dbf 分发两个参数，第一个是应用估算的刷新率，第二个是完整原帧。31a7、6de5、3d98 用事件推进本地播放进度。\n刷新率｜8dbf 默认用 10，限制到 1–60。按角色默认间隔约 70 ms 筛选，在最近 4 秒内积累至少 10 个事件且跨度至少 3 秒后，用 (样本数 − 1) / 时间跨度估算。该值没有来自 35 14 的某个字节。PJ-01 的 35 13 01 也可能触发同类更新。\n解析范围｜6063 对 TD / FJB 仅把 35 10 和 35 13 01 提取为设备状态。35 14 后面的字节在上述路径没有确定语义，离线工具仅标记事件并保留尾部。"
+        ],
+        [
+          "马达的应用映射",
+          "游戏能力表 df8f 在所列型号开放 d1。FJB-03 与 FJB-03-DJ 还开放 d2，标签顺吸。d3 在该游戏接口不可选。其他页面是否能用 d3 需另查具体入口。\n744c 的跨型号波形转换把 FJB-01 的 d2 与 FJB-03 的 d3 作为可转换的同一轨道。方向标记与顺吸状态另行处理。此处是波形兼容规则，不能据此断定两个型号实际安装了相同的马达。"
+        ]
+      ]
+    },
+    "PUMP": {
+      "title": "泵与口塞",
+      "modules": [
+        "d39d",
+        "d27a",
+        "794d",
+        "8dbf",
+        "2437",
+        "325a",
+        "df8f",
+        "a5f5",
+        "6063",
+        "391a",
+        "4253",
+        "9032",
+        "cf66",
+        "a692",
+        "0248",
+        "ed43",
+        "f427",
+        "6de0",
+        "3dbb",
+        "31ca",
+        "83d5"
+      ],
+      "records": [
+        {
+          "profile": "V1",
+          "command": "气路",
+          "bytes": 16,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 4,
+              "meaning": "BF 0F A0 01"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "01 正向、02 反向，00 停止"
+            },
+            {
+              "offset": 5,
+              "width": 2,
+              "meaning": "工作时长，按秒编码，高字节在前"
+            },
+            {
+              "offset": 7,
+              "width": 9,
+              "meaning": "填充区，App 在加密前补 00"
+            }
+          ],
+          "format": "enc16",
+          "source": "d39d / d27a / P p.4",
+          "notes": "字段是加密前的布局。",
+          "broadcastNames": [
+            "YISKJ-003"
+          ]
+        },
+        {
+          "profile": "V2",
+          "command": "气路",
+          "bytes": 16,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 4,
+              "meaning": "BF 0F A0 01"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "正向为档位，FF 表示反向。档位来源随入口而变"
+            },
+            {
+              "offset": 5,
+              "width": 2,
+              "meaning": "工作时长，按秒编码，高字节在前"
+            },
+            {
+              "offset": 7,
+              "width": 9,
+              "meaning": "填充区，App 在加密前补 00"
+            }
+          ],
+          "format": "enc16",
+          "source": "d39d / d27a / P p.4",
+          "notes": "字段是加密前的布局。",
+          "broadcastNames": [
+            "YISKJ-003V2"
+          ]
+        },
+        {
+          "profile": "V1 / V2",
+          "command": "水路",
+          "bytes": 16,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 4,
+              "meaning": "BF 0F A0 02"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "01 正向，P 另列 00 停止"
+            },
+            {
+              "offset": 5,
+              "width": 2,
+              "meaning": "工作时长，秒，大端"
+            },
+            {
+              "offset": 7,
+              "width": 9,
+              "meaning": "填充区，App 在加密前补 00"
+            }
+          ],
+          "format": "enc16",
+          "source": "P p.4 / d39d",
+          "notes": "",
+          "broadcastNames": [
+            "YISKJ-003",
+            "YISKJ-003V2"
+          ]
+        },
+        {
+          "profile": "V1 / V2",
+          "command": "暂停",
+          "bytes": 16,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 4,
+              "meaning": "BF 0F A0 03"
+            },
+            {
+              "offset": 4,
+              "width": 12,
+              "meaning": "填充区，App 在加密前补 00"
+            }
+          ],
+          "format": "enc16",
+          "source": "P p.5 / d39d",
+          "notes": "两路暂停。",
+          "broadcastNames": [
+            "YISKJ-003",
+            "YISKJ-003V2"
+          ]
+        },
+        {
+          "profile": "V1",
+          "command": "工作状态查询",
+          "bytes": 16,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 4,
+              "meaning": "BF 0F A0 04"
+            },
+            {
+              "offset": 4,
+              "width": 12,
+              "meaning": "填充区，App 在加密前补 00"
+            }
+          ],
+          "format": "enc16",
+          "source": "P p.5",
+          "notes": "只由一代规范确认。响应 BF 0F B0 01，偏移 4 气路状态，5 水路状态，6–15 填充。",
+          "broadcastNames": [
+            "YISKJ-003"
+          ]
+        },
+        {
+          "profile": "V1 / V2",
+          "command": "电量查询",
+          "bytes": 16,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 4,
+              "meaning": "BF 0F A0 05"
+            },
+            {
+              "offset": 4,
+              "width": 12,
+              "meaning": "填充区，App 在加密前补 00"
+            }
+          ],
+          "format": "enc16",
+          "source": "P p.6 / 2437",
+          "notes": "对应 BF 0F B0 03。",
+          "broadcastNames": [
+            "YISKJ-003",
+            "YISKJ-003V2"
+          ]
+        },
+        {
+          "profile": "V3",
+          "command": "气路与水路",
+          "bytes": 6,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 12"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "方向标记，FF 对应反向，其他所见动作填 00"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "气路等级"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "水路等级"
+            },
+            {
+              "offset": 5,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "d39d / d27a / a5f5",
+          "notes": "应用按互斥分支赋值，未使用的路写零。三字段均零为暂停。时长由上层管理，没有额外时长字节。",
+          "broadcastNames": [
+            "YISK-003V3"
+          ]
+        },
+        {
+          "profile": "V3",
+          "command": "状态刷新",
+          "bytes": 6,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 13"
+            },
+            {
+              "offset": 2,
+              "width": 3,
+              "meaning": "固定 00 00 00"
+            },
+            {
+              "offset": 5,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "2437 / 8dbf",
+          "notes": "回复 35 13。",
+          "broadcastNames": [
+            "YISK-003V3"
+          ]
+        },
+        {
+          "profile": "V3",
+          "command": "电量查询",
+          "bytes": 6,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 14"
+            },
+            {
+              "offset": 2,
+              "width": 3,
+              "meaning": "固定 00 00 00"
+            },
+            {
+              "offset": 5,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "2437 / 8dbf",
+          "notes": "回复 35 14。",
+          "broadcastNames": [
+            "YISK-003V3"
+          ]
+        },
+        {
+          "profile": "V3",
+          "command": "保活",
+          "bytes": 6,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 17"
+            },
+            {
+              "offset": 2,
+              "width": 3,
+              "meaning": "固定 00 00 00"
+            },
+            {
+              "offset": 5,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "2437 / 8dbf",
+          "notes": "与状态刷新成组调度，未证实存在独立应答。",
+          "broadcastNames": [
+            "YISK-003V3"
+          ]
+        }
+      ],
+      "notes": [
+        [
+          "时间、单位与角色",
+          "普通泵 d39d 把 ss 向上取整并限制为 1–65535 编入两字节，原生调度另用毫秒。口塞 d27a 取 1–20 秒。游戏 a5f5 某路径的时长字段用固定 60000，不能据此推断实际持续时间。口塞的 stop 分支与 cut 共用反向语义，pause 才对应暂停。普通泵 stop 与 pause 的处理不同。"
+        ],
+        [
+          "档位与封装",
+          "V2 普通页气路取 pump_rate，游戏设备描述限制到 3，其他页面不能照搬。V3 普通页气路或水路档位限制为 1–20，口塞页另有固定值。V1、V2 走 16 B 加密容器，P 定义的随机填充与 App 的零填充不同。此表不包含密钥。"
+        ],
+        [
+          "上报触发保活",
+          "原生 NativeBleManager 在连接、服务和通知特征匹配时，收到 35 15 或 35 16 且距上次满 1000 ms 才安排保活。不能推断空闲时也固定每秒发送。V3 通知末尾是否都含 SUM8 仍未确认。"
+        ],
+        [
+          "传感器、显示单位与计时",
+          "35 15｜6063 的游戏状态解析至少读取 7 B，返回两组 pressureRaw 和温度 temperatureRaw，并把压力单位保留为空值。8dbf 按设备角色命名两组读数。口塞页 391a 将第一组作为口腔内压力，第二组作为咬合力。\n水温｜偏移 6 是单字节无符号值。普通泵 ed43 → f427 直接加摄氏度符号，6de0 同样按 °C 展示，没有发现除以 10 或减去温度偏置。不能据此确认传感器本身精度。\n水量与体积｜3dbb 和 6de0 分别使用 pumpWaterMl、pumpInflationCm3，单位为 mL 和 cm³。31ca 根据工作段、时间与配置累计估算值，不能把 35 15 的两组原码直接解成这些量。\n35 16｜8dbf 取偏移 2–3 的大端无符号计数。391a、4253、9032、a692、cf66 将它存为 lastDeviceTicks，同时用本机时间记录 lastDeviceReportAt。倒计时使用本地经过毫秒数除以 100 取整。没有找到把设备计数换成秒的表达式，不能把本地 100 ms 当作该字段单位。"
+        ],
+        [
+          "档位、校验与版本",
+          "83d5 的配置页与 df8f 的游戏描述都将 V1 / V2 / V3 的气路上限标为 1 / 3 / 20，水路上限为 1 / 1 / 20。325a 对 V2 的内部编码使用整数 1–254 范围，FF 单独表示反向。这不证明设备具有 254 个实际档位。普通页、游戏页、程序构造器的数字不能互相替代。\n6063 对 V3 的 35 13、35 14、35 15 分别要求至少 5、3、7 B。该分支没有检查尾部 SUM8。8dbf 的通知分支同样不能证明尾部定义。发送端附 SUM8 与接收端是否存在校验是两件事。离线工具将其余字节原样保留。"
+        ]
+      ]
+    },
+    "TRAINER": {
+      "title": "训练器",
+      "modules": [
+        "d01f",
+        "e17d",
+        "8dbf",
+        "2437",
+        "d671",
+        "ba03",
+        "1cd0",
+        "a0bc",
+        "2fa9"
+      ],
+      "records": [
+        {
+          "profile": "训练器调试页",
+          "command": "固定模式",
+          "bytes": 7,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "35 11 01"
+            },
+            {
+              "offset": 3,
+              "width": 2,
+              "meaning": "强度原码（大端），0 为关闭，非零编码 1–276"
+            },
+            {
+              "offset": 5,
+              "width": 1,
+              "meaning": "固定模式 01–10"
+            },
+            {
+              "offset": 6,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "d671._sendFixedMode",
+          "notes": "约 200 ms 后另查通道状态。",
+          "broadcastNames": [
+            "YCY-KJXLQ"
+          ]
+        },
+        {
+          "profile": "训练器",
+          "command": "实时模式",
+          "bytes": 8,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "35 11 02"
+            },
+            {
+              "offset": 3,
+              "width": 2,
+              "meaning": "强度原码（大端），0 为关闭，非零编码 1–276"
+            },
+            {
+              "offset": 5,
+              "width": 1,
+              "meaning": "频率 1–100 Hz"
+            },
+            {
+              "offset": 6,
+              "width": 1,
+              "meaning": "脉宽 0–100 μs"
+            },
+            {
+              "offset": 7,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "d671 / d01f / BleControl",
+          "notes": "调试页触控写入间隔至少 100 ms。普通页 _xls 的非零脉宽值下限与调试页不同。",
+          "broadcastNames": [
+            "YCY-KJXLQ"
+          ]
+        },
+        {
+          "profile": "训练器",
+          "command": "马达",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 12"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "马达状态 00 关、01 开、11 / 12 / 13 预设 1 / 2 / 3"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "d671 / ba03",
+          "notes": "调试页约 200 ms 后查询马达状态。",
+          "broadcastNames": [
+            "YCY-KJXLQ"
+          ]
+        },
+        {
+          "profile": "训练器",
+          "command": "状态查询",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 71"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "01 通道、02 马达、03 电量、04 气压、05 距离"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "d671 / d01f",
+          "notes": "调试页批量查询间隔 120 ms。各应答同前缀和类型。",
+          "broadcastNames": [
+            "YCY-KJXLQ"
+          ]
+        },
+        {
+          "profile": "特定页面",
+          "command": "附加查询",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "35 71"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "07 或 08"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "1cd0 / a0bc",
+          "notes": "页面读取回复偏移 3–4 和 5–6 两组数，将第二组存入各自数组。单位与可用固件未知。",
+          "broadcastNames": [
+            "YCY-KJXLQ"
+          ]
+        },
+        {
+          "profile": "特定页面",
+          "command": "另一通道布局",
+          "bytes": 10,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 4,
+              "meaning": "35 11 01 01"
+            },
+            {
+              "offset": 4,
+              "width": 2,
+              "meaning": "页面 qda 原码"
+            },
+            {
+              "offset": 6,
+              "width": 1,
+              "meaning": "固定 11"
+            },
+            {
+              "offset": 7,
+              "width": 1,
+              "meaning": "pl"
+            },
+            {
+              "offset": 8,
+              "width": 1,
+              "meaning": "tl"
+            },
+            {
+              "offset": 9,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "1cd0 / a0bc",
+          "notes": "与 d671 固定模式共用开头，长度不同。仅在这些页面观察到，不能推定全部训练器支持。",
+          "broadcastNames": [
+            "YCY-KJXLQ"
+          ]
+        }
+      ],
+      "notes": [
+        [
+          "补充应答定义",
+          "35 71 01 的偏移 3 为接入状态（00 未接入、01 工作中、02 已接入未工作），4 为开关，5–6 为大端等级，7 为模式。35 71 02 偏移 3 与马达状态枚举相同。35 71 55 偏移 3 为错误码，01–05 依次为校验、包头、命令、数据、未实现。35 71 F0 在特定页面触发下一步更新，尚未确认其余字段。"
+        ],
+        [
+          "校验位置",
+          "调试页 _packet 已附 SUM8，所以传入 _ble_write_xl 的第二参数为真。普通调用会在 _ble_write_xl 内补校验。组帧位置不同但不应重复追加校验。"
+        ],
+        [
+          "07、08 与 F0 的消费路径",
+          "6.7.1 的 c603 / 4c65、6.8.3 的 92f5 / a0ed、7.4.8 的 1cd0 / a0bc 均出现这两类查询和 F0。所查页面每 100 ms 发起一轮 07 和 08 查询。\n35 71 07 与 08｜偏移 3–4、5–6 是两组大端无符号数。a0bc 打印两者，只把第二组分别追加到 kps 或 jls 数组。没有找到说明第一组是时间、量程或传感器值的可靠证据。\n35 71 F0｜页面将它作为计数事件。a0bc 的进度与秒数显示用相应计数除以 10。说明页面按每秒 10 次估算，不能据此推出帧内含计时字段或设备一定稳定在 10 Hz。\n35 71 05｜调试页 d671 展示原字节。普通页 8dbf 换算为 cm，2fa9 只接收 0–16 cm 范围的读数。两种显示方式应分开记录。"
+        ]
+      ]
+    },
+    "PEA": {
+      "title": "豌豆荚",
+      "modules": [
+        "ba63",
+        "8dbf",
+        "3b7c",
+        "b61f",
+        "6fdc",
+        "9bdd",
+        "08e0",
+        "d6fa",
+        "3712",
+        "6de0"
+      ],
+      "records": [
+        {
+          "profile": "豌豆荚",
+          "command": "属性查询",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "36 10"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "11 电量、12 灯、20 A 通道、22 双路、33 夹力"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "ba63",
+          "notes": "通知的第二字节对应查询项。",
+          "broadcastNames": [
+            "YCY-WDJ-V1"
+          ]
+        },
+        {
+          "profile": "豌豆荚",
+          "command": "灯",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "36 12"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "00 灭、FF 亮"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "ba63",
+          "notes": "",
+          "broadcastNames": [
+            "YCY-WDJ-V1"
+          ]
+        },
+        {
+          "profile": "豌豆荚",
+          "command": "启用上报",
+          "bytes": 5,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 4,
+              "meaning": "36 20 00 FF"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "ba63",
+          "notes": "仅记录代码中的启用分支。",
+          "broadcastNames": [
+            "YCY-WDJ-V1"
+          ]
+        },
+        {
+          "profile": "豌豆荚",
+          "command": "固定模式",
+          "bytes": 8,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "36 20 01"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "等级 0–100"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "模式 1–9，等级为 0 时此位归零"
+            },
+            {
+              "offset": 5,
+              "width": 2,
+              "meaning": "固定零"
+            },
+            {
+              "offset": 7,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "ba63",
+          "notes": "",
+          "broadcastNames": [
+            "YCY-WDJ-V1"
+          ]
+        },
+        {
+          "profile": "豌豆荚",
+          "command": "实时通道",
+          "bytes": 10,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "36 20 02"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "等级 0–100"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "频率原码 0–100，页面标为 Hz"
+            },
+            {
+              "offset": 5,
+              "width": 1,
+              "meaning": "脉宽原码 0–100，页面标为 μs"
+            },
+            {
+              "offset": 6,
+              "width": 3,
+              "meaning": "固定零"
+            },
+            {
+              "offset": 9,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "ba63 / BleControl",
+          "notes": "等级为零时后续参数清零。应用页面把两项分别标为 Hz 和 μs，未做物理标定。",
+          "broadcastNames": [
+            "YCY-WDJ-V1"
+          ]
+        },
+        {
+          "profile": "豌豆荚",
+          "command": "频率组",
+          "bytes": null,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 4,
+              "meaning": "36 20 03 01"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "等级 0–100"
+            },
+            {
+              "offset": 5,
+              "width": 1,
+              "meaning": "循环 FF，非循环 00"
+            },
+            {
+              "offset": 6,
+              "width": "2 × N",
+              "meaning": "每组 1 B 频率 1–100 Hz、1 B 脉宽 0–100 μs"
+            },
+            {
+              "offset": "末位",
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "ba63 / 08e0",
+          "notes": "总长 7 + 2N B。偏移 3 固定 01。不单列组数。",
+          "broadcastNames": [
+            "YCY-WDJ-V1"
+          ]
+        },
+        {
+          "profile": "豌豆荚",
+          "command": "双路实时",
+          "bytes": 8,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "36 22 02"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "第一路 0–20"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "第二路 0–20"
+            },
+            {
+              "offset": 5,
+              "width": 2,
+              "meaning": "固定零"
+            },
+            {
+              "offset": 7,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "ba63 / 9bdd / BleControl",
+          "notes": "普通页按吸力、振动传参，swap 开启后交换。两路归零和 A 通道归零是不同的消息。",
+          "broadcastNames": [
+            "YCY-WDJ-V1"
+          ]
+        },
+        {
+          "profile": "豌豆荚",
+          "command": "顺序程序",
+          "bytes": null,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "36 22 10"
+            },
+            {
+              "offset": 3,
+              "width": 3,
+              "meaning": "总时长，100 ms 为 1 单位"
+            },
+            {
+              "offset": 6,
+              "width": "变长",
+              "meaning": "每段先放 2 B 段时长（100 ms 为单位），再放 1 B 节点数 N，随后 N 个 4 B 节点。节点为 m1（吮吸）、m2（振动）、00、00，各 1 B。"
+            },
+            {
+              "offset": "末位",
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "ba63 / 9bdd",
+          "notes": "总长 7 + Σ(3 + 4N) B，Σ 对所有段或组求和。无单独总段数字段。",
+          "broadcastNames": [
+            "YCY-WDJ-V1"
+          ]
+        },
+        {
+          "profile": "豌豆荚",
+          "command": "结束顺序程序",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "36 22 10"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "ba63 / 9bdd",
+          "notes": "与长格式通过总长度区分。",
+          "broadcastNames": [
+            "YCY-WDJ-V1"
+          ]
+        },
+        {
+          "profile": "豌豆荚",
+          "command": "随机程序",
+          "bytes": null,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "36 22 11"
+            },
+            {
+              "offset": 3,
+              "width": 3,
+              "meaning": "总时长，100 ms 为 1 单位"
+            },
+            {
+              "offset": 6,
+              "width": 2,
+              "meaning": "输出最短，100 ms 为 1 单位"
+            },
+            {
+              "offset": 8,
+              "width": 2,
+              "meaning": "输出最长，100 ms 为 1 单位"
+            },
+            {
+              "offset": 10,
+              "width": 2,
+              "meaning": "暂停最短，100 ms 为 1 单位"
+            },
+            {
+              "offset": 12,
+              "width": 2,
+              "meaning": "暂停最长，100 ms 为 1 单位"
+            },
+            {
+              "offset": 14,
+              "width": "变长",
+              "meaning": "每组先放 1 B 节点数 N，随后 N 个 4 B 节点。节点为 m1（吮吸）、m2（振动）、00、00，各 1 B。"
+            },
+            {
+              "offset": "末位",
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "ba63 / 9bdd",
+          "notes": "总长 15 + Σ(1 + 4N) B，Σ 对所有段或组求和。无单独总段数字段。",
+          "broadcastNames": [
+            "YCY-WDJ-V1"
+          ]
+        },
+        {
+          "profile": "豌豆荚",
+          "command": "结束随机程序",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "36 22 11"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "ba63 / 9bdd",
+          "notes": "与长格式通过总长度区分。",
+          "broadcastNames": [
+            "YCY-WDJ-V1"
+          ]
+        }
+      ],
+      "notes": [
+        [
+          "通道与程序",
+          "9bdd 将秒数乘 10 传给编码器，16 位和 24 位时长均高字节在前。普通页的实时通道互换逻辑不能推定对节点 m1 / m2 也生效。调试页 _wdj_stop_all 只发双路归零。其他调用者还会另发通道归零与程序结束。"
+        ],
+        [
+          "夹紧力、回路和节目节点",
+          "36 33｜偏移 2–3 的大端数原样显示并导出为 gf（克力）。依据是 app-view.js 的 4b88，app-service.js 的 08e0 字段 18、9bdd 的 CSV 标题和 6de0 曲线。gf 是应用的标注，未获传感器标定证明。\n归零｜9bdd 保存当前夹紧力为零点。界面相对值 x = max(0, 零点 − 当前原值)。CSV 保存的是原值，不能用相对值替代。36 32 是独立的压力原值，没有依据将其也标作 gf。\n36 20｜偏移 2 的界面枚举为 00 未检测、01 放电中、02 已检测，其他显示占位符。偏移 3 为独立工作标记。实时页频率滑块显示 1–100 Hz，脉宽显示 0–100 μs。编码器允许频率字段为零。\n节点｜4b88 将 M1 标为吮吸、M2 标为跳蛋震动，顺序程序的节点列表标为每节点 200 ms。段时长与总时长的编码步长是 100 ms。随机程序没有同等明确的节点间隔说明。"
+        ],
+        [
+          "节点数量能确认到哪一步",
+          "ba63._wdj_byte 只保留低 8 位，单个计数字段最多能表达 255。08e0 的添加按钮直接追加元素，未看到同类 255 上限校验。把 256 当作计数时该字节变为 0，但节点内容仍可留在数组里。255 是表示上限，不能当作硬件容量。\n9bdd 的调试页顺序模式只组一段，含 N 个节点时总长 10 + 4N B。随机模式将每个节点装入单独一组，总长 15 + 5N B。若单次有效负载预算为 L，则两者的长度上限分别为 floor((L−10)/4) 与 floor((L−15)/5)。例：L=244 时分别能容纳 58 和 45 个节点。这里的 244 是条件示例，未确认该设备协商结果。"
+        ]
+      ]
+    },
+    "BREAST": {
+      "title": "吸奶器",
+      "modules": [
+        "b61f",
+        "3b7c",
+        "6fdc",
+        "74c2",
+        "8868",
+        "3522",
+        "35a1"
+      ],
+      "records": [
+        {
+          "profile": "双侧设备",
+          "command": "按侧查询",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "S 10"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "11 电量、12 灯、32 压力"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "b61f / 3b7c",
+          "notes": "S 是单字节。应用每 50 ms 交替轮询两侧压力，每侧名义间隔约 100 ms。",
+          "broadcastNames": [
+            "YCY-XNQ-V1"
+          ]
+        },
+        {
+          "profile": "双侧设备",
+          "command": "设置灯",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 2,
+              "meaning": "S 12"
+            },
+            {
+              "offset": 2,
+              "width": 1,
+              "meaning": "00 关闭、FF 开启"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "b61f",
+          "notes": "",
+          "broadcastNames": [
+            "YCY-XNQ-V1"
+          ]
+        },
+        {
+          "profile": "双侧设备",
+          "command": "实时目标",
+          "bytes": 8,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "S 22 02"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "振动原码 0–255"
+            },
+            {
+              "offset": 4,
+              "width": 1,
+              "meaning": "摆动原码 0–255"
+            },
+            {
+              "offset": 5,
+              "width": 2,
+              "meaning": "校准后的压力原码，Pa，大端"
+            },
+            {
+              "offset": 7,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "3b7c / b61f / BleControl",
+          "notes": "页面中间数组末两位可能为相对值和标志位。breastWireFrame 把它们替换为目标压力并重算校验。",
+          "broadcastNames": [
+            "YCY-XNQ-V1"
+          ]
+        },
+        {
+          "profile": "双侧设备",
+          "command": "顺序程序",
+          "bytes": null,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "S 22 10"
+            },
+            {
+              "offset": 3,
+              "width": 3,
+              "meaning": "总时长，100 ms 为 1 单位"
+            },
+            {
+              "offset": 6,
+              "width": "变长",
+              "meaning": "每段先放 2 B 段时长（100 ms 为单位），再放 1 B 节点数 N，随后 N 个 4 B 节点。节点为 1 B 振动、1 B 摆动、2 B 分侧校准压力（Pa，大端）。"
+            },
+            {
+              "offset": "末位",
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "74c2 / 3b7c",
+          "notes": "总长 7 + Σ(3 + 4N) B，Σ 对所有段或组求和。无单独总段数字段。",
+          "broadcastNames": [
+            "YCY-XNQ-V1"
+          ]
+        },
+        {
+          "profile": "双侧设备",
+          "command": "结束顺序程序",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "S 22 10"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "74c2 / 3b7c",
+          "notes": "与长格式通过总长度区分。",
+          "broadcastNames": [
+            "YCY-XNQ-V1"
+          ]
+        },
+        {
+          "profile": "双侧设备",
+          "command": "随机程序",
+          "bytes": null,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "S 22 11"
+            },
+            {
+              "offset": 3,
+              "width": 3,
+              "meaning": "总时长，100 ms 为 1 单位"
+            },
+            {
+              "offset": 6,
+              "width": 2,
+              "meaning": "输出最短，100 ms 为 1 单位"
+            },
+            {
+              "offset": 8,
+              "width": 2,
+              "meaning": "输出最长，100 ms 为 1 单位"
+            },
+            {
+              "offset": 10,
+              "width": 2,
+              "meaning": "暂停最短，100 ms 为 1 单位"
+            },
+            {
+              "offset": 12,
+              "width": 2,
+              "meaning": "暂停最长，100 ms 为 1 单位"
+            },
+            {
+              "offset": 14,
+              "width": "变长",
+              "meaning": "每组先放 1 B 节点数 N，随后 N 个 4 B 节点。节点为 1 B 振动、1 B 摆动、2 B 分侧校准压力（Pa，大端）。"
+            },
+            {
+              "offset": "末位",
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "74c2 / 3b7c",
+          "notes": "总长 15 + Σ(1 + 4N) B，Σ 对所有段或组求和。无单独总段数字段。",
+          "broadcastNames": [
+            "YCY-XNQ-V1"
+          ]
+        },
+        {
+          "profile": "双侧设备",
+          "command": "结束随机程序",
+          "bytes": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "width": 3,
+              "meaning": "S 22 11"
+            },
+            {
+              "offset": 3,
+              "width": 1,
+              "meaning": "SUM8"
+            }
+          ],
+          "format": "sum",
+          "source": "74c2 / 3b7c",
+          "notes": "与长格式通过总长度区分。",
+          "broadcastNames": [
+            "YCY-XNQ-V1"
+          ]
+        }
+      ],
+      "notes": [
+        [
+          "分侧定义",
+          "S = 36 对应 App 左侧，37 对应 App 右侧。b61f 接收各侧有效压力后才更新连接标签，并查询该侧电量。实物左右、佩戴方向和校准后的物理精度仍需验证。"
+        ],
+        [
+          "校准与时间",
+          "目标为正时先换算到 Pa，再叠加该侧的校准偏移并限于 0–30000。非正目标输出零。74c2 以 100 ms 为单位向上取整总时间和顺序段时间。随机时间需为 100 ms 整数倍，最小值不大于最大值。该程序构造器拒绝超过 244 B 的单侧帧。"
+        ],
+        [
+          "存在但语义不明的写入",
+          "原生 BleWritePolicy 识别 S 24、长度 6 B 的写入类别。偏移 2 影响队列策略，偏移 3–4 未确定，偏移 5 为 SUM8。未在对应 JS 构造器确认其功能，不能据此推断操作。"
+        ],
+        [
+          "校零、微调和原生队列",
+          "实际压力｜b61f 以侧为索引，应用显示 kPa = max(0, 压力原值 Pa − 本侧零点 Pa) / 1000。目标压力回报也扣除该侧零点。3b7c 的初步解码只做单位换算，离线解析没有自动套用用户的校准值。\n微调｜b61f 的校验要求整数，100 Pa 一步，绝对值不超过 1000 Pa。微调与零点是两个变量，显示路径没有把微调再次扣除。无有效采样或最近有效压力距今达到 1000 ms 的侧会被标为过期。\n节点｜74c2 对每组节点数显式拒绝大于 255 的布局，并限制总长至 244 B。单段顺序模式最多 58 个节点，单组随机模式最多 57 个节点。多组情况下还要扣除重复段头。此限制仅针对该构造器。\nS 24｜NativeBleManager.writePolicy 仅在 FF30 / FF31 匹配时进入对应策略。BleWritePolicy.apply 对 6 B 且 SUM8 有效的 36 24 或 37 24，偏移 2 为 00 时按 stop 队列处理，为 01 时按 latest 合并。GattQueue 中这两个名称描述排队行为，无法据此推断物理功能。偏移 3–4 未定位到可靠解释，亦不能仅凭包头确定所属型号。"
+        ]
+      ]
+    },
+    "COMMON": {
+      "title": "蓝牙连接与通知",
+      "modules": [
+        "b552",
+        "6fdc",
+        "8dbf",
+        "e17d",
+        "2437",
+        "6000",
+        "5900",
+        "08c1",
+        "a5f5",
+        "6063",
+        "17a2"
+      ],
+      "records": [],
+      "notes": [
+        [
+          "阅读方向",
+          "本文的发送为 App → 蓝牙设备，通知为蓝牙设备 → App。所有字段从字节 0 开始计数，固定前缀占用前几个字节。标识、前缀和枚举码使用十六进制，字段宽度、计时和取值范围使用十进制。2 B 和 3 B 数值按大端解释。固定零仅表示观察到的常量，不表示可自定义。"
+        ],
+        [
+          "校验与封装",
+          "SUM8 的计算方式为前面所有字节的无符号和取低八位。例如 35 71 04 三个字节合计为十六进制 AA。只在明确带校验的路径使用此规则。补零、密文、服务器透传和无尾码分支需分别处理。无响应写表示 GATT 层不要求写应答，不能代表动作成功。"
+        ],
+        [
+          "写入边界",
+          "5900 对部分长帧检查协商 MTU 是否至少是数据字节数加 3，必要时请求 247。分支可能在同步失败时终止，不能把 244 当成所有设备都支持的长度。按设备、角色和本次连接实例路由。原生队列可能合并同类写入。"
+        ],
+        [
+          "证据范围",
+          "下表中的型号名、命令字和码值来自官方协议或客户端静态实现。软件限制只说明编码逻辑，不表示设备实测能力或适用的使用参数。资料不包含硬件执行工具、授权签发、密钥或账户凭证。"
+        ],
+        [
+          "接收事件与业务完成是不同层次",
+          "08c1 先分发多设备通知，再按设备 ID 选择豌豆荚专用处理或公共处理。6fdc 要求实例处于连接状态并核对 ID。有限数值才写入相应的 readingTimes。分侧数据另存到 pressures、batteries 和 adcs，以 54 或 55 的十进制侧编号索引。\n普通状态｜reportedAt 表示本次报告时间。单个字段的 readingTimes 可能更早，使用最近压力配合当前距离时尤其要注意。\n游戏状态｜a5f5 调用 6063 后，按字段存放 value、at、source。at 取本地 Date.now()，source 为 notification。没有读取到的字段可能来自缓存，不能假定同一对象的全部数值同时采样。"
+        ]
+      ]
+    },
+    "HISTORY": {
+      "title": "中控与固件更新",
+      "modules": [
+        "0155",
+        "e17d"
+      ],
+      "records": [],
+      "notes": [
+        [
+          "YokoCentral C01 特征对应",
+          "6.8.3 的 4512 按发现顺序保存特征。索引 0 为状态、1 网络名称、2 网络凭据、3 服务地址、4 客户端 ID、5 消息用户名、6 消息认证、7 订阅主题、8 发布主题、9 心跳。索引不是 UUID。固件实际特征顺序及 7.4.8 支持情况均未确认。"
+        ],
+        [
+          "配置数据类型",
+          "6195 对配置项分别写入，4512 使用有响应写，普通文本经 UTF-8 编码。值等于 1 或 2 时特殊编码为单字节 01 或 02。状态特征同时用于订阅，回调读取首字节，未找到完整状态枚举。没有证据说明每个特征都使用相同分片格式。"
+        ],
+        [
+          "升级插件边界",
+          "Android 包中的 0155 向 DfuCc 传入设备地址和本地文件路径。代码为 iOS 分支预留 dfuProgressDidChangeFor 回调，未在对应 IPA 中确认入口。Android 分支监听 onProgressChanged、onDfuCompleted。进度位于 data.percent。应用层调用不能确定固件包内部格式、传输帧及校验字段。未执行刷写。"
+        ],
+        [
+          "Android 升级插件的文件与回调",
+          "assets/dcloud_uniplugins.json 把 DfuCc 映射至 classes4.dex 中的 NrfDfuWxModule。插件把输入交给 Nordic DfuServiceInitiator.setZip。dfu 返回 true 只代表已启动流程，完成需要单独回调。\n包结构｜ArchiveInputStream 识别 manifest.json、应用、引导程序、SoftDevice 和合并系统项。可见 .bin / .hex 数据、.dat 初始化信息及读取进度的 CRC32 统计。这里只确认 SDK 支持的结构，不能当作某款设备实发的固件清单。\n回调｜外层 method 为事件名，data 为内容。进度中 percent 为百分比，speed 和 avgSpeed 的 SDK 单位是 B/ms，currentPart 与 partsTotal 是当前分段和分段总数。完成、中止、错误是三个不同事件。\n错误｜onError 传递错误编号、errorType、message。SDK 的 errorType 为 0 其他、1 连接状态、2 通信、3 远端 DFU 错误。设备地址不建议写入公开日志。\n包内资源｜7.4.8 的 static/mouth/play.zip 仅含目录和 PNG。常见固件扩展名检查未识别到可用设备固件，不能从插件本身确认具体固件传输内容。"
+        ]
+      ]
+    }
+  }
+}

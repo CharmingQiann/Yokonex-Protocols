@@ -1,0 +1,1967 @@
+{
+  "version": "7.4.8",
+  "legend": "a = Android，i = iOS。span 为对应资源 UTF-16 左闭右开区间，sha256 为原段 UTF-8 摘要。game 对应独立 game_actions.js 全文。模块号仅在本包本资源内有意义。",
+  "packages": {
+    "a": {
+      "build": 712,
+      "sha256": "c284b6426330910e3bab4312b4dc29d62532827d2faf1fa45686915d5907c427",
+      "scripts": {
+        "app-service": "16f2196711a7fb97509e339235f8cd4a456d3b30dbabf664bd656cb2f952bff0",
+        "app-view": "960224201023d607dac8274aeb54c3e24f9f13b1a675ceab9746b086f810301c",
+        "app-confusion": "78820d89ae13a2e1cfe5a9fdbc9080de34b70d38545295ade69013c2ceee9e63",
+        "app-config-service": "ab48e2d8a1164abeadc74c050ca10e64c8cd82b275ab6ecddf325045043d69d1",
+        "game_actions": "f80fae8b851cdce0c5b38bc9f711ec75f7b29d827d089306d2c9ce926cb393f9"
+      },
+      "native": {
+        "classes3.dex": "bee1d3278b854443c1e6af8a398ef64acdba383f5133c843a682af1a781c33ea"
+      },
+      "moduleCount": 2713
+    },
+    "i": {
+      "build": 1168,
+      "sha256": "3bc5e02b979f169fdebc8b466da3df1e1cc5270a27b35d8bb084263f98ee05fd",
+      "scripts": {
+        "app-service": "5bc78c8a63bd3deefe657ae0eabb45cdb25a7472d65e4415c14d00fd73c4317e",
+        "app-view": "3af2fe740b3bafd15ac67b94281a497c43235a0e66f356ad9bfc3de199e6757a",
+        "app-confusion": "b7b32947ea4683df82ea2f45cf92c1d6c8890ac22e8d1ed7bff7abf6d84b25be",
+        "app-config-service": "ab48e2d8a1164abeadc74c050ca10e64c8cd82b275ab6ecddf325045043d69d1",
+        "game_actions": "9733d2591ce38a2af5f56cb6872412ff8111cfcb2a2e2ecbb5cc6bb4e1969d1a"
+      },
+      "native": {
+        "Payload/HBuilder.app/HBuilder": "006f0a0598cc1f2839230a1bc61c0401f45027d05fa871561829adb19281b200"
+      },
+      "moduleCount": 2701
+    }
+  },
+  "method": "字符串、数字、属性和运算符出现次数用于候选排序。sameFeatureCounts 只比较提取的特征计数，不代表执行路径等价。详见 platforms.md。",
+  "pairs": [
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "6e74",
+        "span": [
+          15638230,
+          15653496
+        ],
+        "sha256": "2240c6d1e9b32c4a6ec1a59d1ebc1014a5f7ee213fcbf142a1ef7eacc5f67eff"
+      },
+      "i": {
+        "id": "144b",
+        "span": [
+          566772,
+          582047
+        ],
+        "sha256": "51be148f19bc0adcaf2f15cc17a3eadd20890d213cf23d3028fac16a17cc3954"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "72a1",
+        "span": [
+          15742340,
+          15752480
+        ],
+        "sha256": "30820e311f9648fa1e4688ddbe7c7c3e65f7bee3b95f011c0f3e4b950ad1af4b"
+      },
+      "i": {
+        "id": "b629",
+        "span": [
+          17970564,
+          17980696
+        ],
+        "sha256": "a48ad379bf83cc8eef666f0e1c14060220c440461c68b5b16ebc9ece16c4cd58"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "8dbf",
+        "span": [
+          16761611,
+          16781024
+        ],
+        "sha256": "8acc78c2122ca45083a2cc222a735f36a4d20bfba8f4f53c4904d73fe5e9035c"
+      },
+      "i": {
+        "id": "099a",
+        "span": [
+          237271,
+          256795
+        ],
+        "sha256": "0e1ab028409cd6f7b3f1a0c3c52046d855ad57c7eff8de06e04918e7c3040804"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-confusion.js",
+      "a": {
+        "id": "e17d",
+        "span": [
+          3822,
+          26564
+        ],
+        "sha256": "43bda54750bfb1f2c6eb8d360a93fbc3d14f216d56ecd7497af14a370fa018b6"
+      },
+      "i": {
+        "id": "9692",
+        "span": [
+          3828,
+          26637
+        ],
+        "sha256": "3f6e3828b247b7dbcf644e38013689b3862fe31b75dae47b11e5c0e5a8de82ff"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "8d1b",
+        "span": [
+          16737800,
+          16748684
+        ],
+        "sha256": "af329910c0a1a558592b60f1f4d68f746db7519e5ab88ba48722eb53acd461da"
+      },
+      "i": {
+        "id": "1839",
+        "span": [
+          1357821,
+          1368712
+        ],
+        "sha256": "acd0fa13bb838e53d19117a49e9934b7c25c9ba764d7ba4564c22093c2f08d11"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "b552",
+        "span": [
+          18543615,
+          18552716
+        ],
+        "sha256": "87c9550f70a089a09c0777eecacaccd438fc463200028f37e9b2f7764125f8a9"
+      },
+      "i": {
+        "id": "dfeb",
+        "span": [
+          18983226,
+          18992320
+        ],
+        "sha256": "b77bb0c7e21c4b41d1b0c8027137d662939c22e054d26d5330ebab42fcd02e22"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "a619",
+        "span": [
+          17282819,
+          17310016
+        ],
+        "sha256": "b1225798564b8292a38915e2c077020402f263637558d212a97b57400fb29366"
+      },
+      "i": {
+        "id": "e176",
+        "span": [
+          19020106,
+          19047313
+        ],
+        "sha256": "3aa04643b8fc1817969396fe884790b7c69a8cce27ca9abd723602dae837bdbd"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "17a2",
+        "span": [
+          993886,
+          1026406
+        ],
+        "sha256": "90a26331445753cab808ba50325a1dc866ec2e1f9aced0a7afe2f86b793963df"
+      },
+      "i": {
+        "id": "8d69",
+        "span": [
+          16869051,
+          16901614
+        ],
+        "sha256": "4887426fe8f001ac15093238607a07044e37e6b6f65f10bfdac75d99b78b19ba"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "df8f",
+        "span": [
+          19803174,
+          19810249
+        ],
+        "sha256": "2705b26577785d0ee3df91f250930936e6509256b729c11f5ce5618c6d965a04"
+      },
+      "i": {
+        "id": "a10b",
+        "span": [
+          17455126,
+          17462201
+        ],
+        "sha256": "cad9dee35c3e2c22cebbf63ebc7e040f9dd218aa01d52d8c0240377aee177d48"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "96e8",
+        "span": [
+          16964720,
+          16967155
+        ],
+        "sha256": "5005ca03fb746ebfab26a4a0ca796829a7590a9b779592af241eff5ec4b9d3e3"
+      },
+      "i": {
+        "id": "43b9",
+        "span": [
+          3304086,
+          3306545
+        ],
+        "sha256": "6a9f651ca3c21a26a7cb94cf6fcbece02756f58ccf52fdd95ef9133015d65eaa"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "9df2",
+        "span": [
+          17069954,
+          17079500
+        ],
+        "sha256": "4b8351f8692f7d25485283ed8330bf1dd0768661e60aac7d3f9bbebd79efc26a"
+      },
+      "i": {
+        "id": "73f6",
+        "span": [
+          7107804,
+          7117350
+        ],
+        "sha256": "40181aaa58f88833bbe7ca15de83663bd1b164cdf021c4f034346e0f95587a46"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "7a63",
+        "span": [
+          15869721,
+          15871414
+        ],
+        "sha256": "f5a326054d927d193090a1db2acc2d7a0fb9631e127c6a91a289117d48ac6e36"
+      },
+      "i": {
+        "id": "73bd",
+        "span": [
+          7106103,
+          7107796
+        ],
+        "sha256": "6200b9f2689dc14d0180f9b6eb50040601e1bfec99f6a7db3bb074535b40d4e1"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "31a2",
+        "span": [
+          1959795,
+          1990125
+        ],
+        "sha256": "d89ca9759765275ccbc8ed2e89d94954c2cb64b9c14dd88fc0b5322bf5699670"
+      },
+      "i": {
+        "id": "ab6c",
+        "span": [
+          17744491,
+          17774821
+        ],
+        "sha256": "d416aa22931da9461d7931ad0bc3f93cbe8f7baa3f8cb8dbd986465d0bc7be46"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "a5f5",
+        "span": [
+          17237352,
+          17260143
+        ],
+        "sha256": "d4ce757c1c6582883e7b94998cffba23c1f08f67f23eea9de8469460089a4354"
+      },
+      "i": {
+        "id": "f5f7",
+        "span": [
+          19488845,
+          19511669
+        ],
+        "sha256": "27a10a18fc0d98de492e0b068cb72712816bc70bf44bbca71507b0d4b82fca3d"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "1734",
+        "span": [
+          978492,
+          979590
+        ],
+        "sha256": "6ba24f6e8d8e40a0f04de8dcecdb797f4e851fd20522330d5347e6c6f7b10bd9"
+      },
+      "i": {
+        "id": "5e4c",
+        "span": [
+          6631955,
+          6633057
+        ],
+        "sha256": "287e2895b7eda407f9c549977070574a97b2ccf939e2f1ab2716f5b7175b7e52"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "6063",
+        "span": [
+          12484456,
+          12486042
+        ],
+        "sha256": "514734a6bbce7f73af52fa34c302623e10d4c99748d7ed9f263c4714b087addd"
+      },
+      "i": {
+        "id": "ddf8",
+        "span": [
+          18965400,
+          18966990
+        ],
+        "sha256": "23fce1b098579843566273355c85a2f9293d9ad2be15fcebb7ea51fe36bcdd69"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "380d",
+        "span": [
+          2139342,
+          2150783
+        ],
+        "sha256": "ed667b445b5513d562c05ed99c0e37bb6054efd31d6baa1f3f36089201ca45bc"
+      },
+      "i": {
+        "id": "16e5",
+        "span": [
+          1292877,
+          1304326
+        ],
+        "sha256": "c18e6064d10426fae1f6983ca955ac61b6265623bd1bddb7e0800fd39e3f00b7"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "8748",
+        "span": [
+          16620574,
+          16635011
+        ],
+        "sha256": "a3484d702dba59f2303ac7e592fe23bf1cbeb488fb86beb96cae8cd924110e60"
+      },
+      "i": {
+        "id": "c912",
+        "span": [
+          18536975,
+          18551418
+        ],
+        "sha256": "b084ca77bc1db03fd3502ba318907f0fd8632fea2a8a2496c8d48754f011aa7f"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "2437",
+        "span": [
+          1407965,
+          1412179
+        ],
+        "sha256": "bca1d27b9ee9aad764ff0c68eee9f1bac84009cd00f3cd34913eb4dce3b7728e"
+      },
+      "i": {
+        "id": "99ec",
+        "span": [
+          17328127,
+          17332366
+        ],
+        "sha256": "c8e772d7eecb83e5d427b0469020b271750727904b9731972c2acd8dec4bf952"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "04de",
+        "span": [
+          617652,
+          621916
+        ],
+        "sha256": "c59b94e9b08cb7a0ea56394512a080ca95ade113bad5b6afdf6309ff12af988f"
+      },
+      "i": {
+        "id": "3348",
+        "span": [
+          2741730,
+          2745994
+        ],
+        "sha256": "5cd52412c6750934330d5b9a6f42b2a458011bea3f14a64aa06d6f3f967208d0"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "31a7",
+        "span": [
+          1990133,
+          1999624
+        ],
+        "sha256": "b2d19a1209bd9654b75459227c1a1e3547bc7405fc16717268259293df6fb8a2"
+      },
+      "i": {
+        "id": "aa91",
+        "span": [
+          17733262,
+          17742762
+        ],
+        "sha256": "e267239b14a4b39b90f500049df46917358e20797a3c58d6fc79c811d65c586a"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "6de5",
+        "span": [
+          15609047,
+          15614325
+        ],
+        "sha256": "b73bad1899bfa45e258d5c36a36dc2d31fec508fd657943bf4376e6bcfa0fe89"
+      },
+      "i": {
+        "id": "a69b",
+        "span": [
+          17576802,
+          17582080
+        ],
+        "sha256": "266141f2da15eaaa49d6cf6e726a7de330ae19f9b47f426f4ed9b0298cf62cc8"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "3d98",
+        "span": [
+          10775921,
+          10780808
+        ],
+        "sha256": "c4b044ae0215f2a02bdb05ad471f633c97f8aa086a0394cc8f5acbe16dd8f01e"
+      },
+      "i": {
+        "id": "eb05",
+        "span": [
+          19198647,
+          19203534
+        ],
+        "sha256": "5dca8c9e0158b7b61ea78ed8c8ab5c7bc3eddd6c55d8cb2c2067083f5852ce6f"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "744c",
+        "span": [
+          15762846,
+          15763737
+        ],
+        "sha256": "80f3b96221f0b3ce1641f692b4697f86ab5c9f097ee5f0ca44455fd1fc061d9e"
+      },
+      "i": {
+        "id": "ccbf",
+        "span": [
+          18625905,
+          18626799
+        ],
+        "sha256": "da963910bcdae0b805df026c9234ad5e7b5d5baba2b43e8b1d567013b93b7f2d"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "d39d",
+        "span": [
+          19564654,
+          19580736
+        ],
+        "sha256": "a2e2858af3cfbce4350b4797fe42b4221ac7217799da6f0be9e43d35bcaf5424"
+      },
+      "i": {
+        "id": "a919",
+        "span": [
+          17624835,
+          17640940
+        ],
+        "sha256": "7b125c249589adf040b1e934b43a78dcf7e113c89744b66aee050225174d330e"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "d27a",
+        "span": [
+          19541156,
+          19548779
+        ],
+        "sha256": "c2d4606a3fc6dbf3ef0e7442695eb426b46b1aef77071ad604c2431453b0c234"
+      },
+      "i": {
+        "id": "1243",
+        "span": [
+          397315,
+          404938
+        ],
+        "sha256": "8c164a07084bfb65df28193b0e6768992c14d5343c9b8203d32ed133305012e1"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "794d",
+        "span": [
+          15848374,
+          15853599
+        ],
+        "sha256": "20add3be65ce8591a7c36e45d00eb992c5174d2118b0693957c998d9fd480507"
+      },
+      "i": {
+        "id": "b2a7",
+        "span": [
+          17894692,
+          17899920
+        ],
+        "sha256": "54527057985989fb36d16cc39c7403044dd5e42c1d20d3714e551ab8ba894792"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "325a",
+        "span": [
+          2010937,
+          2016253
+        ],
+        "sha256": "1d8f22996b3b44c9d18b88b398dc8606caa7088dad607b2c3645cf8d135097e8"
+      },
+      "i": {
+        "id": "9eff",
+        "span": [
+          17398700,
+          17403999
+        ],
+        "sha256": "5bcddb02242094cd5ec03fbb9763cc706835fe15cd14fab431b99738d5dc6a56"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "391a",
+        "span": [
+          10658689,
+          10708486
+        ],
+        "sha256": "2c483ededd4bf8d6d31f98b39ab3591d882cf1bac5ab7e147ea54fd2fc5d019f"
+      },
+      "i": {
+        "id": "2e3d",
+        "span": [
+          1976711,
+          2026498
+        ],
+        "sha256": "ff8ca06102477b9f8ad3e8ad366bb264287332533b0f38caf5384f5300e1416d"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "4253",
+        "span": [
+          11566934,
+          11585163
+        ],
+        "sha256": "88cf8622574b73ebcebc04edfb29c5142afaaf5e3be69221c53966db881a0e82"
+      },
+      "i": {
+        "id": "c1fe",
+        "span": [
+          18283594,
+          18301826
+        ],
+        "sha256": "667753b7d8d0f999d37f5f57c25a3a4c3ab5dc2c8aac2ccfc0303bcb42001925"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "9032",
+        "span": [
+          16812071,
+          16834876
+        ],
+        "sha256": "30be037767b7b19b0d504162092b1592f1b1cb49a295e8f3304af2ed4dab2685"
+      },
+      "i": {
+        "id": "1a56",
+        "span": [
+          1392219,
+          1415026
+        ],
+        "sha256": "085435f0196bc26d62b36cda46523b3f80eb602f957a81b6051ee0ab40c4805d"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "cf66",
+        "span": [
+          19448059,
+          19468112
+        ],
+        "sha256": "abd555f0b3f4e63c7ffa34ae9e575fcb0a49ba90bc938a7eb20b16cd569ffea6"
+      },
+      "i": {
+        "id": "1fa3",
+        "span": [
+          1545575,
+          1565631
+        ],
+        "sha256": "2451f3fc52831e19d11830dc540484b751469efe55871a4ccec81111578ee0d5"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "a692",
+        "span": [
+          17310374,
+          17332135
+        ],
+        "sha256": "cf174e3f057d0599542a76c0ceb799b9aaf666e8bd036ac5d3dbabd855220754"
+      },
+      "i": {
+        "id": "fd14",
+        "span": [
+          20784278,
+          20806041
+        ],
+        "sha256": "5cec3076ff80031b6c3897372a34389f95649f6d9a29112494790a1eaa987b72"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "0248",
+        "span": [
+          24524,
+          42054
+        ],
+        "sha256": "923a764b6ef132fcae85dbaea9bbe31e49e4199ec79ec94665894652712e37f3"
+      },
+      "i": {
+        "id": "b257",
+        "span": [
+          17871386,
+          17888916
+        ],
+        "sha256": "2178c9a7c880865639a4d529d783c791c7e66e95afbbadd9d6fc6697b598958e"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "ed43",
+        "span": [
+          20407098,
+          20418407
+        ],
+        "sha256": "43adda178ac3d4f529b100f090a58f9ddb2ffb6751ad5b2b3858230faee48e41"
+      },
+      "i": {
+        "id": "63a4",
+        "span": [
+          6807112,
+          6818421
+        ],
+        "sha256": "117e5fb21faf66227fb2fcd1a3174b94d4737b936cc0750aa0590b3c2bf6b20f"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "f427",
+        "span": [
+          20583414,
+          20605121
+        ],
+        "sha256": "1297b13266c6aa3b2db91ded78d2717d44a47f67acec809c4a58ce383a710916"
+      },
+      "i": {
+        "id": "5f4d",
+        "span": [
+          6640961,
+          6662669
+        ],
+        "sha256": "c82d063faa160b548a07f08a8784dc52b768ab889915676900958647a04b0c0c"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "6de0",
+        "span": [
+          15594852,
+          15609039
+        ],
+        "sha256": "59ecff196b29e1a10d2da26989ade97897dbf68cc70d2bc6dc21d53722cebf2d"
+      },
+      "i": {
+        "id": "c67c",
+        "span": [
+          18405691,
+          18419881
+        ],
+        "sha256": "3e1d70d8e1dd0b8d4be32039ad5409de00b9e5fb2f25c2be4a46fc9b68ddf407"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "3dbb",
+        "span": [
+          10781439,
+          10801799
+        ],
+        "sha256": "977e48b3b935686cb17f7d94eba397f69ab8c2cfadc23e18530faf93be212b56"
+      },
+      "i": {
+        "id": "2c85",
+        "span": [
+          1911122,
+          1931486
+        ],
+        "sha256": "3aaf24afee3b71be08db2b653ee75ffb8af92f97a45e80e4667a14e4f60e7332"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "31ca",
+        "span": [
+          1999632,
+          2002294
+        ],
+        "sha256": "3f3795ecbc3f43dfa776e17a911f25c3025d517d7ae156c90962e3a62b9f2a95"
+      },
+      "i": {
+        "id": "d0b7",
+        "span": [
+          18701558,
+          18704233
+        ],
+        "sha256": "f4f06da168e373b1e2736323bd38d33b9d1bef49061b44c5bdaa575aba2626bb"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "83d5",
+        "span": [
+          16086747,
+          16093411
+        ],
+        "sha256": "41d849ed03c5bea15e47349567e3b976a40ce339475c238970a1e60200c2106d"
+      },
+      "i": {
+        "id": "bf8a",
+        "span": [
+          18200119,
+          18206783
+        ],
+        "sha256": "1eb77c11378bad67e8918ba83e736b4275960fdff63f076e944a153562ad6c5c"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "d01f",
+        "span": [
+          19486508,
+          19500580
+        ],
+        "sha256": "adedc00da0a878671eace78f00b4680ac9ffa8a7e26885f5bb4bfbf973bbb7a5"
+      },
+      "i": {
+        "id": "99e2",
+        "span": [
+          17314041,
+          17328119
+        ],
+        "sha256": "36f6f236fca803b7c05ce04bdd966c88ed161aa405b1fe27f27f8eb27c4e1b64"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "d671",
+        "span": [
+          19644027,
+          19654509
+        ],
+        "sha256": "923a895739ff1dfc49228b7b315563f49b40e23d2d8080310ce59503dfac2135"
+      },
+      "i": {
+        "id": "7949",
+        "span": [
+          7217855,
+          7228340
+        ],
+        "sha256": "d3def5ff9418a5912e0c7b5472f8ec6eb46dc6428f5d9ca5806a32b036f78e99"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "ba03",
+        "span": [
+          18653255,
+          18665522
+        ],
+        "sha256": "ab1e09d0f9b080d9d05402fe933a0cb25ad494be8fd5ab3161f5921862007e41"
+      },
+      "i": {
+        "id": "8273",
+        "span": [
+          7985916,
+          7998183
+        ],
+        "sha256": "224a869924f6a121bf6a7f8d291685bf396e40df28b968d46815b1470cca1256"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "1cd0",
+        "span": [
+          1221094,
+          1223554
+        ],
+        "sha256": "df980dc0d86100358ad53336713b83a5aef98f2baee771782fb26874b0587b35"
+      },
+      "i": {
+        "id": "166e",
+        "span": [
+          1264313,
+          1266776
+        ],
+        "sha256": "0c06a27ccc4c5846f32cdcdae255aa8f6ef994ba1319b9052bd910e33e808d34"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "a0bc",
+        "span": [
+          17164629,
+          17168340
+        ],
+        "sha256": "ca2becc80dbf53985dba03ccffd12fc6aeea0fb905ef240ae4292ac205ca20c4"
+      },
+      "i": {
+        "id": "aed3",
+        "span": [
+          17816281,
+          17819992
+        ],
+        "sha256": "d17d8d946db9d118efe9fdd01cee2ef4263093ce5a93db50e17ebd28770b4937"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "2fa9",
+        "span": [
+          1899265,
+          1901669
+        ],
+        "sha256": "a1fc64a2d162ec385b3ffb6d2e0c7cc7cd2ab3eca407e9301feddf0897c2a62b"
+      },
+      "i": {
+        "id": "0241",
+        "span": [
+          107974,
+          110378
+        ],
+        "sha256": "6d729e802db6527b00370baa64c35e6e1f37e284cd50dc8a7889b03f808fb7b8"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "ba63",
+        "span": [
+          18673863,
+          18684989
+        ],
+        "sha256": "a073000337f802a30f64636de5736da2c2b2973701a1aa5c383151f2daac49c9"
+      },
+      "i": {
+        "id": "f214",
+        "span": [
+          19389180,
+          19400314
+        ],
+        "sha256": "b7f4146f3f1951229026dc2edbd01ebc9eb2b6648b9d11f54e6efbdf037d7701"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "3b7c",
+        "span": [
+          10734122,
+          10739457
+        ],
+        "sha256": "e6cd0b0c165eb31185e08f1fb3c333e0a800d5ad060ffe75bc729359515752b2"
+      },
+      "i": {
+        "id": "5e1d",
+        "span": [
+          6626000,
+          6631372
+        ],
+        "sha256": "4fbcc65d6cc952ea7048bd322bcd62dafc5db7b5feeddd0951b05d6e1bb60340"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "b61f",
+        "span": [
+          18573342,
+          18596543
+        ],
+        "sha256": "31a88e7280da4c2695ea04fd787df3af10def78d84128b547d2a3aad550283df"
+      },
+      "i": {
+        "id": "cde3",
+        "span": [
+          18638031,
+          18661286
+        ],
+        "sha256": "6c5fe5b24f325a7896cbd9e662b9e3cd38656653f594e4a8ed4a1309481a861a"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "6fdc",
+        "span": [
+          15667005,
+          15680501
+        ],
+        "sha256": "03a9944160daf3f7f96aff2f58e7bff8c788ddb9d0a2e18999b606b860e0a910"
+      },
+      "i": {
+        "id": "b7f0",
+        "span": [
+          18022907,
+          18036406
+        ],
+        "sha256": "0045e4749fd356ed19a5587bce3d8011e1c78f094f5fb52d9dc8c19fab9552bc"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "9bdd",
+        "span": [
+          17039090,
+          17049908
+        ],
+        "sha256": "0fedfa3f1e62ee28f03a1c8f02e57a20fdb723650eae1c28503854aa84ae8043"
+      },
+      "i": {
+        "id": "62f5",
+        "span": [
+          6795435,
+          6806253
+        ],
+        "sha256": "80e6f32ceebb4c0102430aa67aef43862aa35751d7d4dbed51a8da11b8ef7f3a"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "08e0",
+        "span": [
+          685826,
+          709680
+        ],
+        "sha256": "af647e9d3e94a5d609896b27df82867e137965af5df8a8194ef0adcec5d2151a"
+      },
+      "i": {
+        "id": "2844",
+        "span": [
+          1781115,
+          1804969
+        ],
+        "sha256": "0e067bb76b1a1775da1091bad2cb0dbdafa0e46d3f11dd16ebde08d01770a6a4"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "d6fa",
+        "span": [
+          19660256,
+          19671821
+        ],
+        "sha256": "99a90b69dbe84ac3c6fab3b41300f956e1478d2e9098bd6c5083cb5192b9dd06"
+      },
+      "i": {
+        "id": "0049",
+        "span": [
+          35117,
+          46690
+        ],
+        "sha256": "65a045ed97b407f07ae4ffa2283090da84115434274c7db1767b8df32193e9a2"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "3712",
+        "span": [
+          2079289,
+          2082720
+        ],
+        "sha256": "f474074484e0c4c0b6c7f32635deefe273643b95489b86e8d9543689d9e08c6f"
+      },
+      "i": {
+        "id": "85f7",
+        "span": [
+          8287952,
+          8291387
+        ],
+        "sha256": "8014647b3b5d17a2de92e883445eed77f68bd29f52f378fb7e4d3b60209d2548"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "74c2",
+        "span": [
+          15767003,
+          15772784
+        ],
+        "sha256": "c799e65c46eb4ef6c586010323fdcc1e6bef4920c004330f175948ff1af1c25e"
+      },
+      "i": {
+        "id": "9154",
+        "span": [
+          16960957,
+          16966731
+        ],
+        "sha256": "b50af562efd7d2559474371c7c6b5ba367c103d572ce4488963df3b274863f6f"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "8868",
+        "span": [
+          16642309,
+          16650338
+        ],
+        "sha256": "d997e832735633ae3122c4e10a3d8177843557bf2929625c8589f6773f97c424"
+      },
+      "i": {
+        "id": "0cd5",
+        "span": [
+          322608,
+          330664
+        ],
+        "sha256": "da7f96c681fe9dadd888c9094ae72c0e8828cf36b3818ce8ca820e82e2b6bc21"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "3522",
+        "span": [
+          2043971,
+          2063479
+        ],
+        "sha256": "17722cf4cb4092c974b7c437618e2fdbab43d219691febf71ca94446696c2ed3"
+      },
+      "i": {
+        "id": "010d",
+        "span": [
+          66227,
+          85738
+        ],
+        "sha256": "6b78fbabb31fa389f5fe03ee6502a980de51535ea3e64b443e1ee7d68da7e35d"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "35a1",
+        "span": [
+          2064903,
+          2068500
+        ],
+        "sha256": "9511536a63c26632f94b7c1a74912bbb937802d10743cb8a9ce395174d44f126"
+      },
+      "i": {
+        "id": "b429",
+        "span": [
+          17919013,
+          17922613
+        ],
+        "sha256": "aed843758b4b5f1fdfed7d0f2ff0adaec239c5dca8a0e85833b65f218161e802"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "5908",
+        "span": [
+          12274971,
+          12276464
+        ],
+        "sha256": "daad44443af73a9dbddeb0a59c641eb203306e6b771d80506ead8db08a913dd5"
+      },
+      "i": {
+        "id": "f5e6",
+        "span": [
+          19477216,
+          19478709
+        ],
+        "sha256": "c578d8f0564c8958db5fad0516c27df3b6f60fb96771279e09b1607b9ddc5067"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "6000",
+        "span": [
+          12465445,
+          12476738
+        ],
+        "sha256": "f3e358bd8b3218315a4dfa30635081d593c836fdee982a53deab25476c119861"
+      },
+      "i": {
+        "id": "b404",
+        "span": [
+          17906874,
+          17918170
+        ],
+        "sha256": "db1c99de8854f36c331332bcdcd7bea0a74b205708b24160a4e4a88062c62049"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "5900",
+        "span": [
+          12263562,
+          12274965
+        ],
+        "sha256": "d2c186907e50302fd62454c210d4967d9c84de323080fee27a517dbb7519b53a"
+      },
+      "i": {
+        "id": "2312",
+        "span": [
+          1632341,
+          1643737
+        ],
+        "sha256": "688ecad2050669018f679da920c025ae2bc60b97d0729ffd11f93cc66f4c2ee0"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "08c1",
+        "span": [
+          680893,
+          685818
+        ],
+        "sha256": "8ab3bdbe236b909a490d144d85d6db75550b630d23f80d062b49b30e8a0e3a4a"
+      },
+      "i": {
+        "id": "a30c",
+        "span": [
+          17493450,
+          17498364
+        ],
+        "sha256": "625a0ea4a2070cd5add6f9cd21b04f318b7afe848d46b859f446c7a7d4ccc238"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "24b0",
+        "span": [
+          1413044,
+          1443911
+        ],
+        "sha256": "1e4f79ca56cba3b6157ee7f423ed01c2d9a636952e563541ed56227cc04f1318"
+      },
+      "i": {
+        "id": "fbab",
+        "span": [
+          20457217,
+          20488094
+        ],
+        "sha256": "40842ec1765b458dff5ac311274b9e02d370991fa91f24e79d99933f6185557d"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "1b66",
+        "span": [
+          1172070,
+          1189749
+        ],
+        "sha256": "d0e92cf874b413f4fb9130ae16faa8b00536492316e3dcbfb44630aec0ee2b80"
+      },
+      "i": {
+        "id": "e0b3",
+        "span": [
+          18996121,
+          19013812
+        ],
+        "sha256": "41b1b11cc6d487331556fd3b3cd85abc64cefaf2399cacad79e6dcf1048870f7"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "37ef",
+        "span": [
+          2135296,
+          2136393
+        ],
+        "sha256": "0e660b916d35a9c13117658a6fa8a94e27543826b51d428a3679efe4e64669ca"
+      },
+      "i": {
+        "id": "0d5f",
+        "span": [
+          335174,
+          336271
+        ],
+        "sha256": "994b38380c37f5ffab01a8836dbbbccbbe42a7cb53a5782979f58a966f86dbe1"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "9d3c",
+        "span": [
+          17059677,
+          17065852
+        ],
+        "sha256": "43811bb8d42ff00021fc109e2c531fc3a396bf6b2b2fb9cc4e91ae9d06a695b1"
+      },
+      "i": {
+        "id": "71f6",
+        "span": [
+          7064356,
+          7070531
+        ],
+        "sha256": "30c9275e9fa0e1b17ea417a3f308bfa7ad917151757ff76bce35189a0269614c"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "896f",
+        "span": [
+          16672197,
+          16679209
+        ],
+        "sha256": "fb801e1379bc7c236fed62ce23b1512766acdc035e9e53a9c36691047b596ad0"
+      },
+      "i": {
+        "id": "a0e1",
+        "span": [
+          17448108,
+          17455120
+        ],
+        "sha256": "b6bbdfa1f226747f253927d92efcb0a29f8d6c042171810e4cc2c77a258cd542"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "f9bc",
+        "span": [
+          20751919,
+          20759965
+        ],
+        "sha256": "66d62739ea01cb6d6e120d124c550fdf2e35e83dbbae6b7fdf407d994273dc66"
+      },
+      "i": {
+        "id": "659f",
+        "span": [
+          6850228,
+          6858274
+        ],
+        "sha256": "dcbe726f7524901e64e1e8f7394160331b3e5ee512a19319dc5055f222a9b107"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "game_actions.js",
+      "a": {
+        "id": "game",
+        "span": [
+          0,
+          40405
+        ],
+        "sha256": "f80fae8b851cdce0c5b38bc9f711ec75f7b29d827d089306d2c9ce926cb393f9"
+      },
+      "i": {
+        "id": "game",
+        "span": [
+          0,
+          40405
+        ],
+        "sha256": "9733d2591ce38a2af5f56cb6872412ff8111cfcb2a2e2ecbb5cc6bb4e1969d1a"
+      },
+      "sameFeatureCounts": false
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "f421",
+        "span": [
+          20580979,
+          20583408
+        ],
+        "sha256": "444ea6c7e1ac3243a403d9a5c207e0a34e737c8d80ea87880ece4d983ef0f076"
+      },
+      "i": {
+        "id": "f23a",
+        "span": [
+          19403372,
+          19405801
+        ],
+        "sha256": "cd22fec2e383c4aa9ff5a61e22e339890b1e8193b05679b3e17631248555dbc2"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "701e",
+        "span": [
+          15681318,
+          15686706
+        ],
+        "sha256": "48113885eaf90d020061980cfb7403110b8654ff2eff907263cc62ed43bfc04b"
+      },
+      "i": {
+        "id": "c49c",
+        "span": [
+          18353411,
+          18358799
+        ],
+        "sha256": "6e78a1f779b7fba0efc3bc3f780050c027fe5f9edc7b069ec5c2b8c910cc9a57"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "a932",
+        "span": [
+          18092408,
+          18093669
+        ],
+        "sha256": "ddbefdae33cea7058e0b30bd18ceeeeb563bb13ee24e35e0a8264ce206c7f63b"
+      },
+      "i": {
+        "id": "72f2",
+        "span": [
+          7074740,
+          7076001
+        ],
+        "sha256": "c7ce5881ea92c3eba3e9b09825c586a9ff2afc8aed1f4e1044f07a771e50c1e3"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "a4ea",
+        "span": [
+          17224329,
+          17227568
+        ],
+        "sha256": "454902de4ad71b3c4faa519a319fb3f150e7e1e22e1a00ce23c31b1c50383d39"
+      },
+      "i": {
+        "id": "874c",
+        "span": [
+          8305629,
+          8308871
+        ],
+        "sha256": "749c0960dc4a3591eb129fc5a5ac7dd480278897839d26145fa8747c168cb4c6"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "d9b3",
+        "span": [
+          19698069,
+          19698795
+        ],
+        "sha256": "80aa089714ed4cbf32d4bd46f0141330d9306845dfc437ba315149f574996bab"
+      },
+      "i": {
+        "id": "7fa6",
+        "span": [
+          7949113,
+          7949853
+        ],
+        "sha256": "85a53b72b4cd367a14b412189317e5f7880cf603805d785eae61f2afe7c099b3"
+      },
+      "sameFeatureCounts": true
+    },
+    {
+      "script": "app-service.js",
+      "a": {
+        "id": "5dcb",
+        "span": [
+          12412099,
+          12412967
+        ],
+        "sha256": "f277b9a05b7357ba987f1caeab9b73aa5feb357cea0c82b79a753cface65ef5e"
+      },
+      "i": {
+        "id": "6d24",
+        "span": [
+          6976411,
+          6977282
+        ],
+        "sha256": "a7747d3a8abf49840a2cfd84e466d388173ccddfd0b36308a4806f6a30859f7c"
+      },
+      "sameFeatureCounts": true
+    }
+  ],
+  "templates": [
+    {
+      "os": "a",
+      "module": "44d5",
+      "span": [
+        1103829,
+        1122045
+      ],
+      "sha256": "a539ea4428fc7dfe7c6a109d2a1b78cac3cded166e19f0fda7978d9360452d60"
+    },
+    {
+      "os": "a",
+      "module": "4b88",
+      "span": [
+        1186211,
+        1208604
+      ],
+      "sha256": "10323b2e7bed0e4b605d6baed29c8fe378fd4e02fbce96bde94c3cd4c5c88f76"
+    },
+    {
+      "os": "i",
+      "module": "5044",
+      "span": [
+        1133939,
+        1152155
+      ],
+      "sha256": "4877b6056ced9f5f207ee9bc90cd92dd06f656a813501e9573e58785414be046"
+    },
+    {
+      "os": "i",
+      "module": "5e87",
+      "span": [
+        1404041,
+        1426434
+      ],
+      "sha256": "14d2d82f2394299932df00b27b35c1d00a77972680c67f491c1373feb521fdc9"
+    }
+  ],
+  "broadcastLiterals": {
+    "YCY-LOCK-01": {
+      "a": [
+        "72a1",
+        "e17d"
+      ],
+      "i": [
+        "b629",
+        "9692"
+      ]
+    },
+    "YCY-LOCK-02": {
+      "a": [
+        "72a1",
+        "e17d"
+      ],
+      "i": [
+        "b629",
+        "9692"
+      ]
+    },
+    "YISKJ-SM-K": {
+      "a": [
+        "6e74",
+        "e17d"
+      ],
+      "i": [
+        "144b",
+        "9692"
+      ]
+    },
+    "YS03": {
+      "a": [
+        "6e74",
+        "e17d"
+      ],
+      "i": [
+        "144b",
+        "9692"
+      ]
+    },
+    "YS04": {
+      "a": [
+        "0155",
+        "6e74",
+        "e17d"
+      ],
+      "i": [
+        "144b",
+        "9692"
+      ]
+    },
+    "OKGSS101": {
+      "a": [
+        "6e74",
+        "e17d"
+      ],
+      "i": [
+        "144b",
+        "9692"
+      ]
+    },
+    "XB30S": {
+      "a": [
+        "6e74",
+        "e17d"
+      ],
+      "i": [
+        "144b",
+        "9692"
+      ]
+    },
+    "YYC-DJ": {
+      "a": [
+        "1734",
+        "17a2",
+        "31a2",
+        "a619",
+        "df8f",
+        "e17d"
+      ],
+      "i": [
+        "5e4c",
+        "8d69",
+        "a10b",
+        "ab6c",
+        "e176",
+        "9692"
+      ]
+    },
+    "YYC-DJV2": {
+      "a": [
+        "17a2",
+        "a619",
+        "df8f"
+      ],
+      "i": [
+        "8d69",
+        "a10b",
+        "e176"
+      ]
+    },
+    "YYC-DJ-V2": {
+      "a": [
+        "1734",
+        "17a2",
+        "31a2",
+        "a619",
+        "df8f"
+      ],
+      "i": [
+        "5e4c",
+        "8d69",
+        "a10b",
+        "ab6c",
+        "e176"
+      ]
+    },
+    "YCY-DJ": {
+      "a": [
+        "17a2",
+        "a619",
+        "df8f"
+      ],
+      "i": [
+        "8d69",
+        "a10b",
+        "e176"
+      ]
+    },
+    "YS-TD-01": {
+      "a": [
+        "380d",
+        "a5f5",
+        "df8f"
+      ],
+      "i": [
+        "16e5",
+        "a10b",
+        "f5f7"
+      ]
+    },
+    "YS-TD-02": {
+      "a": [
+        "380d",
+        "a5f5",
+        "df8f"
+      ],
+      "i": [
+        "16e5",
+        "a10b",
+        "f5f7"
+      ]
+    },
+    "YS-TD-03": {
+      "a": [
+        "380d",
+        "a5f5",
+        "df8f"
+      ],
+      "i": [
+        "16e5",
+        "a10b",
+        "f5f7"
+      ]
+    },
+    "YCY-FJB-01": {
+      "a": [
+        "8748",
+        "a5f5",
+        "df8f",
+        "e17d"
+      ],
+      "i": [
+        "a10b",
+        "c912",
+        "f5f7",
+        "9692"
+      ]
+    },
+    "YCY-FJB-02": {
+      "a": [
+        "8748",
+        "a5f5",
+        "df8f",
+        "e17d"
+      ],
+      "i": [
+        "a10b",
+        "c912",
+        "f5f7",
+        "9692"
+      ]
+    },
+    "YCY-PJ-01": {
+      "a": [
+        "0155",
+        "2437",
+        "35a1",
+        "8748",
+        "8dbf",
+        "a5f5",
+        "df8f",
+        "e17d"
+      ],
+      "i": [
+        "099a",
+        "99ec",
+        "a10b",
+        "b429",
+        "c912",
+        "f5f7",
+        "9692"
+      ]
+    },
+    "YCY-FJB-03": {
+      "a": [
+        "04de",
+        "1947",
+        "2437",
+        "44aa",
+        "8748",
+        "a5f5",
+        "df8f",
+        "e17d"
+      ],
+      "i": [
+        "3348",
+        "664b",
+        "99ec",
+        "a10b",
+        "c912",
+        "f5f7",
+        "fc72",
+        "9692"
+      ]
+    },
+    "YCY-FJB-03-DJ": {
+      "a": [
+        "04de",
+        "1947",
+        "2437",
+        "8748",
+        "a5f5",
+        "df8f",
+        "e17d"
+      ],
+      "i": [
+        "3348",
+        "664b",
+        "99ec",
+        "a10b",
+        "c912",
+        "f5f7",
+        "9692"
+      ]
+    },
+    "YISKJ-003": {
+      "a": [
+        "325a",
+        "a5f5",
+        "d27a",
+        "d39d",
+        "df8f"
+      ],
+      "i": [
+        "1243",
+        "9eff",
+        "a10b",
+        "a919",
+        "f5f7"
+      ]
+    },
+    "YISKJ-003V2": {
+      "a": [
+        "1947",
+        "325a",
+        "6000",
+        "794d",
+        "83d5",
+        "a5f5",
+        "d27a",
+        "d39d",
+        "df8f"
+      ],
+      "i": [
+        "1243",
+        "664b",
+        "9eff",
+        "a10b",
+        "a919",
+        "b2a7",
+        "b404",
+        "bf8a",
+        "f5f7"
+      ]
+    },
+    "YISK-003V3": {
+      "a": [
+        "1947",
+        "2437",
+        "325a",
+        "4969",
+        "6000",
+        "6063",
+        "794d",
+        "83d5",
+        "8dbf",
+        "9ff9",
+        "a5f5",
+        "d27a",
+        "d39d",
+        "df8f"
+      ],
+      "i": [
+        "0170",
+        "099a",
+        "1243",
+        "3743",
+        "664b",
+        "99ec",
+        "9eff",
+        "a10b",
+        "a919",
+        "b2a7",
+        "b404",
+        "bf8a",
+        "ddf8",
+        "f5f7"
+      ]
+    },
+    "YCY-KJXLQ": {
+      "a": [
+        "d01f",
+        "e17d"
+      ],
+      "i": [
+        "99e2",
+        "9692"
+      ]
+    },
+    "YCY-WDJ-V1": {
+      "a": [
+        "b61f",
+        "ba63"
+      ],
+      "i": [
+        "cde3",
+        "f214"
+      ]
+    },
+    "YCY-XNQ-V1": {
+      "a": [
+        "b61f"
+      ],
+      "i": [
+        "cde3"
+      ]
+    }
+  },
+  "iosNativeFileOffsets": {
+    "-YKBleManager dispatch:reply:": "0x9f55c0",
+    "-YKBleManager classifyDirect:": "0x9f6f60",
+    "-YKBleManager enqueueDirect:link:": "0x9f7410",
+    "-YKBleManager characteristics:": "0x9ff978",
+    "-YKBleManager write:characteristic:": "0xa00b7c",
+    "-YKBleManager readyToWrite:": "0xa013a8",
+    "-YKBleManager centralManager:didDiscoverPeripheral:advertisementData:RSSI:": "0xa0167c",
+    "-YKBleManager centralManager:didConnectPeripheral:": "0xa01d68",
+    "-YKBleManager centralManager:didFailToConnectPeripheral:error:": "0xa02090",
+    "-YKBleManager centralManager:didDisconnectPeripheral:error:": "0xa021dc",
+    "-YKBleManager peripheral:services:": "0xa02348",
+    "-YKBleManager peripheral:characteristics:error:": "0xa0250c",
+    "-YKBleManager peripheral:notification:error:": "0xa0285c",
+    "-YKBleManager peripheral:value:error:": "0xa02a04",
+    "-YKBleManager peripheral:written:error:": "0xa0339c"
+  },
+  "androidNative": "com.yokonex.ble.NativeBleManager.found / operation / playbackPackets / enqueue / changed，BleWritePolicy.apply 和 GattQueue.add",
+  "androidOnlyCandidate": {
+    "script": "app-service.js",
+    "android": {
+      "id": "0155",
+      "span": [
+        11411,
+        23126
+      ],
+      "sha256": "c05f4235e0fdb23b83674b2114da70aaa2b7f0d2272981e60d8009e3fff43032"
+    },
+    "reason": "仅在 Android 样本检出 DfuCc 及 dfuProgressDidChangeFor，未将 iOS 个人中心模块当作升级页。"
+  }
+}

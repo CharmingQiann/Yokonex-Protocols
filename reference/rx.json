@@ -1,0 +1,802 @@
+{
+  "direction": "BLE → App",
+  "offsetBase": 0,
+  "recordCount": 49,
+  "lengthConvention": "整数为规范或所选紧凑布局总长度，≥ 为读取这些字段需要的最短字节数；以 validation 为准。",
+  "records": [
+    {
+      "section": "LOCK",
+      "role": "签名授权锁",
+      "prefix": "36 01",
+      "name": "异常",
+      "length": 4,
+      "fields": "[2] 异常码，未找到该分支的完整枚举",
+      "validation": "精确长度与 SUM8，需匹配当前连接",
+      "evidence": "72a1",
+      "models": [
+        "YCY-LOCK-01",
+        "YCY-LOCK-02"
+      ],
+      "group": "智能锁",
+      "doc": "Bluetooth/智能锁.md"
+    },
+    {
+      "section": "LOCK",
+      "role": "签名授权锁",
+      "prefix": "36 02",
+      "name": "会话信息",
+      "length": 25,
+      "fields": "[2–7] 设备标识，[8–23] 本次随机数。离线工具不显示这两项",
+      "validation": "精确长度与 SUM8，需匹配当前连接",
+      "evidence": "72a1",
+      "models": [
+        "YCY-LOCK-01",
+        "YCY-LOCK-02"
+      ],
+      "group": "智能锁",
+      "doc": "Bluetooth/智能锁.md"
+    },
+    {
+      "section": "LOCK",
+      "role": "签名授权锁",
+      "prefix": "36 11",
+      "name": "电量",
+      "length": 4,
+      "fields": "[2] 整数百分比，超过 100 不更新界面",
+      "validation": "精确长度与 SUM8，需匹配当前连接",
+      "evidence": "72a1",
+      "models": [
+        "YCY-LOCK-01",
+        "YCY-LOCK-02"
+      ],
+      "group": "智能锁",
+      "doc": "Bluetooth/智能锁.md"
+    },
+    {
+      "section": "LOCK",
+      "role": "签名授权锁",
+      "prefix": "36 13",
+      "name": "保留回复",
+      "length": 5,
+      "fields": "[2–3] 仅验证长度与校验，未找到赋值。不可套用电击器版本语义",
+      "validation": "精确长度与 SUM8，需匹配当前连接",
+      "evidence": "72a1",
+      "models": [
+        "YCY-LOCK-01",
+        "YCY-LOCK-02"
+      ],
+      "group": "智能锁",
+      "doc": "Bluetooth/智能锁.md"
+    },
+    {
+      "section": "LOCK",
+      "role": "签名授权锁",
+      "prefix": "36 40",
+      "name": "状态",
+      "length": 10,
+      "fields": "[2–7] 设备标识，[8] 状态。仅在复核分支看到 02 判为成功",
+      "validation": "精确长度与 SUM8，需匹配当前连接",
+      "evidence": "72a1",
+      "models": [
+        "YCY-LOCK-01",
+        "YCY-LOCK-02"
+      ],
+      "group": "智能锁",
+      "doc": "Bluetooth/智能锁.md"
+    },
+    {
+      "section": "LOCK",
+      "role": "签名授权锁",
+      "prefix": "36 41",
+      "name": "操作回复",
+      "length": 27,
+      "fields": "[2–7] 设备标识，[8–23] 会话随机数，[24] 操作类型，[25] 结果。00 为已下发，01 为应用显示成功",
+      "validation": "精确长度与 SUM8，需匹配当前连接",
+      "evidence": "72a1",
+      "models": [
+        "YCY-LOCK-01",
+        "YCY-LOCK-02"
+      ],
+      "group": "智能锁",
+      "doc": "Bluetooth/智能锁.md"
+    },
+    {
+      "section": "LOCK",
+      "role": "协议 A / B / C",
+      "prefix": "无固定明文前缀",
+      "name": "托管通知",
+      "length": 16,
+      "fields": "[0–15] 完整服务端不透明内容。同一会话去重，ready 与 battery 是服务端返回字段",
+      "validation": "长度精确，服务端判定",
+      "evidence": "8d1b、8dbf",
+      "models": [
+        "YISKJ-SM-K",
+        "YS03",
+        "YS04",
+        "OKGSS101",
+        "XB30S"
+      ],
+      "group": "智能锁",
+      "doc": "Bluetooth/智能锁.md"
+    },
+    {
+      "section": "ELE",
+      "role": "电击器",
+      "prefix": "35 71 01",
+      "name": "通道 A",
+      "length": 9,
+      "fields": "[3] 连接状态，[4] 开关，[5–6] 等级，[7] 模式。游戏使用原始接触值，普通页另行映射",
+      "validation": "官方总长含 SUM8。6063 至少 5 B，校验整条输入的 SUM8，输出 contactA",
+      "evidence": "E1、E2、6063、8dbf、17a2",
+      "models": [
+        "YYC-DJ",
+        "YYC-DJV2",
+        "YYC-DJ-V2",
+        "YCY-DJ"
+      ],
+      "group": "电击器",
+      "doc": "Bluetooth/电击器.md"
+    },
+    {
+      "section": "ELE",
+      "role": "电击器",
+      "prefix": "35 71 02",
+      "name": "通道 B",
+      "length": 9,
+      "fields": "[3] 连接状态，[4] 开关，[5–6] 等级，[7] 模式。游戏使用原始接触值，普通页另行映射",
+      "validation": "官方总长含 SUM8。6063 至少 5 B，校验整条输入的 SUM8，输出 contactB",
+      "evidence": "E1、E2、6063、8dbf、17a2",
+      "models": [
+        "YYC-DJ",
+        "YYC-DJV2",
+        "YYC-DJ-V2",
+        "YCY-DJ"
+      ],
+      "group": "电击器",
+      "doc": "Bluetooth/电击器.md"
+    },
+    {
+      "section": "ELE",
+      "role": "电击器",
+      "prefix": "35 71 03",
+      "name": "马达",
+      "length": 5,
+      "fields": "[3] 马达状态",
+      "validation": "官方总长含 SUM8，各入口的接收条件见设备页",
+      "evidence": "E1、E2、6063、8dbf、17a2",
+      "models": [
+        "YYC-DJ",
+        "YYC-DJV2",
+        "YYC-DJ-V2",
+        "YCY-DJ"
+      ],
+      "group": "电击器",
+      "doc": "Bluetooth/电击器.md"
+    },
+    {
+      "section": "ELE",
+      "role": "电击器",
+      "prefix": "35 71 04",
+      "name": "电量",
+      "length": 5,
+      "fields": "[3] 电量百分比",
+      "validation": "官方总长含 SUM8。6063 至少 5 B，校验整条输入的 SUM8，输出 battery（不限制到 100）",
+      "evidence": "E1、E2、6063、8dbf、17a2",
+      "models": [
+        "YYC-DJ",
+        "YYC-DJV2",
+        "YYC-DJ-V2",
+        "YCY-DJ"
+      ],
+      "group": "电击器",
+      "doc": "Bluetooth/电击器.md"
+    },
+    {
+      "section": "ELE",
+      "role": "电击器",
+      "prefix": "35 71 05",
+      "name": "步数",
+      "length": 6,
+      "fields": "[3–4] 无符号步数",
+      "validation": "官方总长含 SUM8。6063 至少 6 B，校验整条输入的 SUM8，输出 steps",
+      "evidence": "E1、E2、6063、8dbf、17a2",
+      "models": [
+        "YYC-DJ",
+        "YYC-DJV2",
+        "YYC-DJ-V2",
+        "YCY-DJ"
+      ],
+      "group": "电击器",
+      "doc": "Bluetooth/电击器.md"
+    },
+    {
+      "section": "ELE",
+      "role": "电击器",
+      "prefix": "35 71 06",
+      "name": "六轴运动",
+      "length": 16,
+      "fields": "[3–4/5–6/7–8] 加速度 XYZ，[9–10/11–12/13–14] 陀螺仪 XYZ。游戏按大端有符号 16 位解释",
+      "validation": "17a2 要求 16 B 与 SUM8。普通页 8dbf 仅取前三轴计算动作量。两端六轴事件均按有符号大端数解释",
+      "evidence": "E1、E2、6063、8dbf、17a2。双端 17a2 / 8d69",
+      "models": [
+        "YYC-DJ",
+        "YYC-DJV2",
+        "YYC-DJ-V2",
+        "YCY-DJ"
+      ],
+      "group": "电击器",
+      "doc": "Bluetooth/电击器.md"
+    },
+    {
+      "section": "ELE",
+      "role": "电击器",
+      "prefix": "35 71 07",
+      "name": "灯",
+      "length": 5,
+      "fields": "[3] 00 关，01 开",
+      "validation": "普通入口 96e8 要求 5 B 与 SUM8，8dbf 再检查连接、版本和特征。6063 至少 5 B，校验整条输入的 SUM8，输出 light（布尔值）",
+      "evidence": "E1、E2、6063、8dbf、17a2",
+      "models": [
+        "YYC-DJV2",
+        "YYC-DJ-V2",
+        "YCY-DJ"
+      ],
+      "group": "电击器",
+      "doc": "Bluetooth/电击器.md"
+    },
+    {
+      "section": "ELE",
+      "role": "电击器",
+      "prefix": "35 71 55",
+      "name": "异常",
+      "length": 5,
+      "fields": "[3] 异常码，01–05 依次为校验、包头、命令、数据和未实现",
+      "validation": "官方总长含 SUM8，各入口的接收条件见设备页",
+      "evidence": "E1、E2、6063、8dbf、17a2",
+      "models": [
+        "YYC-DJ",
+        "YYC-DJV2",
+        "YYC-DJ-V2",
+        "YCY-DJ"
+      ],
+      "group": "电击器",
+      "doc": "Bluetooth/电击器.md"
+    },
+    {
+      "section": "ELE",
+      "role": "电击器",
+      "prefix": "36 13",
+      "name": "固件版本",
+      "length": 5,
+      "fields": "[2] 硬件版本，[3] 软件版本",
+      "validation": "96e8 核对 5 B 与 SUM8，版本回调还要求两个版本字段均非零",
+      "evidence": "E1、E2、6063、8dbf、17a2",
+      "models": [
+        "YYC-DJV2",
+        "YYC-DJ-V2",
+        "YCY-DJ"
+      ],
+      "group": "电击器",
+      "doc": "Bluetooth/电击器.md"
+    },
+    {
+      "section": "OS",
+      "role": "跳蛋 / 飞机杯 / PJ",
+      "prefix": "35 10",
+      "name": "设备信息",
+      "length": 10,
+      "fields": "[2] 型号码，[3] 版本，[4–6] 三路模式数量，[7–8] 保留。6063 至少读取前 7 B",
+      "validation": "规范含 SUM8。6063 最少 7 B，modelCode 和 firmwareVersion 为两位十六进制字符串，rawParameters 为数值数组，无尾码检查",
+      "evidence": "T、6063、8dbf、31a7",
+      "models": [
+        "YS-TD-01",
+        "YS-TD-02",
+        "YS-TD-03",
+        "YCY-FJB-01",
+        "YCY-FJB-02",
+        "YCY-PJ-01",
+        "YCY-FJB-03",
+        "YCY-FJB-03-DJ"
+      ],
+      "group": "跳蛋与飞机杯",
+      "doc": "Bluetooth/跳蛋与飞机杯.md"
+    },
+    {
+      "section": "OS",
+      "role": "跳蛋 / 飞机杯 / PJ",
+      "prefix": "35 13 01",
+      "name": "电量",
+      "length": 5,
+      "fields": "[3] 电量百分比。6063 至少读取前 4 B。PJ 还用它触发节拍",
+      "validation": "规范含 SUM8。6063 最少 4 B，battery 直接读原值，无百分比范围或尾码检查。PJ 先刷新电量，再和 35 14 共用节流记录",
+      "evidence": "T、6063、8dbf、31a7。双端 8dbf / 099a",
+      "models": [
+        "YS-TD-01",
+        "YS-TD-02",
+        "YS-TD-03",
+        "YCY-FJB-01",
+        "YCY-FJB-02",
+        "YCY-PJ-01",
+        "YCY-FJB-03",
+        "YCY-FJB-03-DJ"
+      ],
+      "group": "跳蛋与飞机杯",
+      "doc": "Bluetooth/跳蛋与飞机杯.md"
+    },
+    {
+      "section": "OS",
+      "role": "跳蛋 / 飞机杯 / PJ",
+      "prefix": "35 14",
+      "name": "播放节拍",
+      "length": "≥2",
+      "fields": "[2 起] 未解读，保留原始尾部。事件首参数由 App 计时计算",
+      "validation": "8dbf 只判断前缀。没有足够证据给尾部指定长度与校验",
+      "evidence": "T、6063、8dbf、31a7",
+      "models": [
+        "YS-TD-01",
+        "YS-TD-02",
+        "YS-TD-03",
+        "YCY-FJB-01",
+        "YCY-FJB-02",
+        "YCY-PJ-01",
+        "YCY-FJB-03",
+        "YCY-FJB-03-DJ"
+      ],
+      "group": "跳蛋与飞机杯",
+      "doc": "Bluetooth/跳蛋与飞机杯.md"
+    },
+    {
+      "section": "PUMP",
+      "role": "泵 V1 / V2 已解析内容",
+      "prefix": "BF 0F B0 01",
+      "name": "工作状态",
+      "length": 16,
+      "fields": "[4] 气路，[5] 水路，[6–15] 填充。仅由一代规范证实",
+      "validation": "16 B 已解析内容，不能把密文直接按下表切分",
+      "evidence": "P、8dbf、6063",
+      "models": [
+        "YISKJ-003",
+        "YISKJ-003V2"
+      ],
+      "group": "泵与口塞",
+      "doc": "Bluetooth/泵与口塞.md"
+    },
+    {
+      "section": "PUMP",
+      "role": "泵 V1 / V2 已解析内容",
+      "prefix": "BF 0F B0 02",
+      "name": "传感器",
+      "length": 16,
+      "fields": "[4–5] A 挤压，[6–7] B 压力，[8–15] 填充。物理单位未知",
+      "validation": "16 B 已解析内容，不能把密文直接按下表切分",
+      "evidence": "P、8dbf、6063",
+      "models": [
+        "YISKJ-003",
+        "YISKJ-003V2"
+      ],
+      "group": "泵与口塞",
+      "doc": "Bluetooth/泵与口塞.md"
+    },
+    {
+      "section": "PUMP",
+      "role": "泵 V1 / V2 已解析内容",
+      "prefix": "BF 0F B0 03",
+      "name": "电量",
+      "length": 16,
+      "fields": "[4] 原值，[5–15] 填充。App 按原值乘 100 除以 90 四舍五入并限制上限 100",
+      "validation": "16 B 已解析内容，不能把密文直接按下表切分",
+      "evidence": "P、8dbf、6063",
+      "models": [
+        "YISKJ-003",
+        "YISKJ-003V2"
+      ],
+      "group": "泵与口塞",
+      "doc": "Bluetooth/泵与口塞.md"
+    },
+    {
+      "section": "PUMP",
+      "role": "V3 泵与口塞",
+      "prefix": "35 13",
+      "name": "状态",
+      "length": "≥5",
+      "fields": "[2] 阀状态原码，[3] 气路档位，[4] 水路档位。普通泵解析，口塞仅记录状态",
+      "validation": "列出字段所需最短长度。未证实尾部结构",
+      "evidence": "8dbf、6063、391a、6de0",
+      "models": [
+        "YISK-003V3"
+      ],
+      "group": "泵与口塞",
+      "doc": "Bluetooth/泵与口塞.md"
+    },
+    {
+      "section": "PUMP",
+      "role": "V3 泵与口塞",
+      "prefix": "35 14",
+      "name": "电量",
+      "length": "≥3",
+      "fields": "[2] 电量原值，显示换算同 V1 / V2",
+      "validation": "列出字段所需最短长度。未证实尾部结构",
+      "evidence": "8dbf、6063、391a、6de0",
+      "models": [
+        "YISK-003V3"
+      ],
+      "group": "泵与口塞",
+      "doc": "Bluetooth/泵与口塞.md"
+    },
+    {
+      "section": "PUMP",
+      "role": "V3 泵与口塞",
+      "prefix": "35 15",
+      "name": "双路传感器",
+      "length": "≥7",
+      "fields": "[2–3] 第一组，[4–5] 第二组，[6] 水温显示 °C。泵按挤压、压力分配，口塞按口腔内压力、咬合力分配",
+      "validation": "列出字段所需最短长度。未证实尾部结构。普通泵事件 a、b 依次为第一、二组，口塞事件顺序相反。wen 为偏移 6",
+      "evidence": "8dbf、6063、391a、6de0。双端 8dbf / 099a",
+      "models": [
+        "YISK-003V3"
+      ],
+      "group": "泵与口塞",
+      "doc": "Bluetooth/泵与口塞.md"
+    },
+    {
+      "section": "PUMP",
+      "role": "V3 泵与口塞",
+      "prefix": "35 16",
+      "name": "设备计数",
+      "length": "≥4",
+      "fields": "[2–3] 口塞保存的 lastDeviceTicks。应用计时器独立，设备计数单位不明",
+      "validation": "列出字段所需最短长度。未证实尾部结构。单独分发 _mouth_pump_timer，日志限频不限制这个事件",
+      "evidence": "8dbf、6063、391a、6de0。双端 8dbf / 099a、391a / 2e3d",
+      "models": [
+        "YISK-003V3"
+      ],
+      "group": "泵与口塞",
+      "doc": "Bluetooth/泵与口塞.md"
+    },
+    {
+      "section": "TRAINER",
+      "role": "训练器",
+      "prefix": "35 71 01",
+      "name": "通道",
+      "length": 9,
+      "fields": "[3] 接入，[4] 开关，[5–6] 强度原码，[7] 模式",
+      "validation": "紧凑帧假设含 SUM8，d671 显示校验结果，不表示每个页面均拒绝错误帧",
+      "evidence": "d671、8dbf、1cd0、a0bc",
+      "models": [
+        "YCY-KJXLQ"
+      ],
+      "group": "训练器",
+      "doc": "Bluetooth/训练器.md"
+    },
+    {
+      "section": "TRAINER",
+      "role": "训练器",
+      "prefix": "35 71 02",
+      "name": "马达",
+      "length": 5,
+      "fields": "[3] 状态原码",
+      "validation": "紧凑帧假设含 SUM8，d671 显示校验结果，不表示每个页面均拒绝错误帧",
+      "evidence": "d671、8dbf、1cd0、a0bc",
+      "models": [
+        "YCY-KJXLQ"
+      ],
+      "group": "训练器",
+      "doc": "Bluetooth/训练器.md"
+    },
+    {
+      "section": "TRAINER",
+      "role": "训练器",
+      "prefix": "35 71 03",
+      "name": "电量",
+      "length": 5,
+      "fields": "[3] 电量百分比",
+      "validation": "紧凑帧假设含 SUM8，d671 显示校验结果，不表示每个页面均拒绝错误帧",
+      "evidence": "d671、8dbf、1cd0、a0bc",
+      "models": [
+        "YCY-KJXLQ"
+      ],
+      "group": "训练器",
+      "doc": "Bluetooth/训练器.md"
+    },
+    {
+      "section": "TRAINER",
+      "role": "训练器",
+      "prefix": "35 71 04",
+      "name": "气压",
+      "length": 6,
+      "fields": "[3–4] 大端原值，物理单位未知",
+      "validation": "紧凑帧假设含 SUM8，d671 显示校验结果，不表示每个页面均拒绝错误帧",
+      "evidence": "d671、8dbf、1cd0、a0bc",
+      "models": [
+        "YCY-KJXLQ"
+      ],
+      "group": "训练器",
+      "doc": "Bluetooth/训练器.md"
+    },
+    {
+      "section": "TRAINER",
+      "role": "训练器",
+      "prefix": "35 71 05",
+      "name": "距离",
+      "length": 5,
+      "fields": "[3] 距离原码。8dbf 转换成 0–16 cm，调试页直接显示原码",
+      "validation": "主回调精确 5 B、SUM8、80 ms 节流",
+      "evidence": "d671、8dbf、1cd0、a0bc",
+      "models": [
+        "YCY-KJXLQ"
+      ],
+      "group": "训练器",
+      "doc": "Bluetooth/训练器.md"
+    },
+    {
+      "section": "TRAINER",
+      "role": "训练器",
+      "prefix": "35 71 07",
+      "name": "附加采样",
+      "length": "≥7",
+      "fields": "[3–4] 第一组用于日志，[5–6] 第二组写入 kps。两组均按无符号大端读数",
+      "validation": "按有效字段宽度推得最短值，未见该分支验证固定长度或尾码。第二组为绿色曲线 kp_now，每路最多保留 100 点",
+      "evidence": "d671、8dbf、1cd0、a0bc。双端 f421 / f23a、a0bc / aed3",
+      "models": [
+        "YCY-KJXLQ"
+      ],
+      "group": "训练器",
+      "doc": "Bluetooth/训练器.md"
+    },
+    {
+      "section": "TRAINER",
+      "role": "训练器",
+      "prefix": "35 71 08",
+      "name": "附加采样",
+      "length": "≥7",
+      "fields": "[3–4] 第一组用于日志，[5–6] 第二组写入 jls。两组均按无符号大端读数",
+      "validation": "按有效字段宽度推得最短值，未见该分支验证固定长度或尾码。第二组为红色曲线 jl_now，每路最多保留 100 点",
+      "evidence": "d671、8dbf、1cd0、a0bc。双端 f421 / f23a、a0bc / aed3",
+      "models": [
+        "YCY-KJXLQ"
+      ],
+      "group": "训练器",
+      "doc": "Bluetooth/训练器.md"
+    },
+    {
+      "section": "TRAINER",
+      "role": "训练器",
+      "prefix": "35 71 55",
+      "name": "异常",
+      "length": 5,
+      "fields": "[3] 错误码 01–05",
+      "validation": "紧凑帧假设含 SUM8，d671 显示校验结果，不表示每个页面均拒绝错误帧",
+      "evidence": "d671、8dbf、1cd0、a0bc",
+      "models": [
+        "YCY-KJXLQ"
+      ],
+      "group": "训练器",
+      "doc": "Bluetooth/训练器.md"
+    },
+    {
+      "section": "TRAINER",
+      "role": "训练器",
+      "prefix": "35 71 F0",
+      "name": "页面计数",
+      "length": "≥3",
+      "fields": "[3 起] 未知。页面将此前缀用作计数事件",
+      "validation": "仅前缀，不能从 100 ms 轮询反推设备周期。第二训练页暂停时忽略，其余按页面条件计数",
+      "evidence": "d671、8dbf、1cd0、a0bc。双端 1cd0 / 166e、a0bc / aed3",
+      "models": [
+        "YCY-KJXLQ"
+      ],
+      "group": "训练器",
+      "doc": "Bluetooth/训练器.md"
+    },
+    {
+      "section": "PEA",
+      "role": "豌豆荚",
+      "prefix": "36 01",
+      "name": "异常",
+      "length": 4,
+      "fields": "[2] 错误码，11 表示其他模式运行中",
+      "validation": "普通页检查包头与 SUM8，下列长度为紧凑布局，普通页未逐条强制相等",
+      "evidence": "ba63、9bdd、08e0、3b7c、8dbf",
+      "models": [
+        "YCY-WDJ-V1"
+      ],
+      "group": "豌豆荚",
+      "doc": "Bluetooth/豌豆荚.md"
+    },
+    {
+      "section": "PEA",
+      "role": "豌豆荚",
+      "prefix": "36 11",
+      "name": "电量",
+      "length": 4,
+      "fields": "[2] 电量百分比",
+      "validation": "普通页检查包头与 SUM8，下列长度为紧凑布局，普通页未逐条强制相等。页面至少 4 B，偏移 2 取原值。共享解析恰好 4 B 且电量不超过 100",
+      "evidence": "ba63、9bdd、08e0、3b7c、8dbf。双端 8dbf / 099a、3b7c / 5e1d",
+      "models": [
+        "YCY-WDJ-V1"
+      ],
+      "group": "豌豆荚",
+      "doc": "Bluetooth/豌豆荚.md"
+    },
+    {
+      "section": "PEA",
+      "role": "豌豆荚",
+      "prefix": "36 12",
+      "name": "灯",
+      "length": 4,
+      "fields": "[2] FF 显示开启",
+      "validation": "普通页检查包头与 SUM8，下列长度为紧凑布局，普通页未逐条强制相等",
+      "evidence": "ba63、9bdd、08e0、3b7c、8dbf",
+      "models": [
+        "YCY-WDJ-V1"
+      ],
+      "group": "豌豆荚",
+      "doc": "Bluetooth/豌豆荚.md"
+    },
+    {
+      "section": "PEA",
+      "role": "豌豆荚",
+      "prefix": "36 20",
+      "name": "A 回路",
+      "length": 7,
+      "fields": "[2] 00 未检测、01 放电中、02 已检测，[3] FF 为工作，[4] 等级，[5] 模式",
+      "validation": "普通页检查包头与 SUM8，下列长度为紧凑布局，普通页未逐条强制相等",
+      "evidence": "ba63、9bdd、08e0、3b7c、8dbf",
+      "models": [
+        "YCY-WDJ-V1"
+      ],
+      "group": "豌豆荚",
+      "doc": "Bluetooth/豌豆荚.md"
+    },
+    {
+      "section": "PEA",
+      "role": "豌豆荚",
+      "prefix": "36 22",
+      "name": "通道",
+      "length": 5,
+      "fields": "[2] 吮吸，[3] 振动。通知解析没有反向交换这两字节",
+      "validation": "普通页检查包头与 SUM8，下列长度为紧凑布局，普通页未逐条强制相等",
+      "evidence": "ba63、9bdd、08e0、3b7c、8dbf",
+      "models": [
+        "YCY-WDJ-V1"
+      ],
+      "group": "豌豆荚",
+      "doc": "Bluetooth/豌豆荚.md"
+    },
+    {
+      "section": "PEA",
+      "role": "豌豆荚",
+      "prefix": "36 32",
+      "name": "压力",
+      "length": 8,
+      "fields": "[2–3] 大端压力原值，[4–6] 在共享函数中未解释",
+      "validation": "3b7c 共享接收器按精确长度和 SUM8 校验。共享接收器没有要求偏移 4–6 全零，压力单位未明",
+      "evidence": "ba63、9bdd、08e0、3b7c、8dbf。双端 3b7c / 5e1d",
+      "models": [
+        "YCY-WDJ-V1"
+      ],
+      "group": "豌豆荚",
+      "doc": "Bluetooth/豌豆荚.md"
+    },
+    {
+      "section": "PEA",
+      "role": "豌豆荚",
+      "prefix": "36 33",
+      "name": "夹紧力",
+      "length": 7,
+      "fields": "[2–3] 大端原值，界面与 CSV 标为 gf。[4–5] 共享解析要求为零",
+      "validation": "共享路径要求 7 B 和 SUM8。普通页读取前两数据字节。页面事件至少 7 B 且通过 SUM8，未要求偏移 4–5 全零",
+      "evidence": "ba63、9bdd、08e0、3b7c、8dbf。双端 8dbf / 099a、3b7c / 5e1d",
+      "models": [
+        "YCY-WDJ-V1"
+      ],
+      "group": "豌豆荚",
+      "doc": "Bluetooth/豌豆荚.md"
+    },
+    {
+      "section": "BREAST",
+      "role": "吸奶器",
+      "prefix": "S 01",
+      "name": "错误",
+      "length": 4,
+      "fields": "[2] 错误编号",
+      "validation": "S 为 36 左或 37 右。先合并分片，再按精确长度及 SUM8 解析",
+      "evidence": "3b7c、b61f",
+      "models": [
+        "YCY-XNQ-V1"
+      ],
+      "group": "吸奶器",
+      "doc": "Bluetooth/吸奶器.md"
+    },
+    {
+      "section": "BREAST",
+      "role": "吸奶器",
+      "prefix": "S 11",
+      "name": "电量",
+      "length": 4,
+      "fields": "[2] 电量百分比，0–100",
+      "validation": "S 为 36 左或 37 右。先合并分片，再按精确长度及 SUM8 解析。5908 首页取有效侧电量的最低值，缺值时回退到设备电量",
+      "evidence": "3b7c、b61f、5908",
+      "models": [
+        "YCY-XNQ-V1"
+      ],
+      "group": "吸奶器",
+      "doc": "Bluetooth/吸奶器.md"
+    },
+    {
+      "section": "BREAST",
+      "role": "吸奶器",
+      "prefix": "S 12",
+      "name": "灯",
+      "length": 4,
+      "fields": "[2] 00 关、FF 开",
+      "validation": "S 为 36 左或 37 右。先合并分片，再按精确长度及 SUM8 解析",
+      "evidence": "3b7c、b61f",
+      "models": [
+        "YCY-XNQ-V1"
+      ],
+      "group": "吸奶器",
+      "doc": "Bluetooth/吸奶器.md"
+    },
+    {
+      "section": "BREAST",
+      "role": "吸奶器",
+      "prefix": "S 13",
+      "name": "版本",
+      "length": 5,
+      "fields": "[2] 硬件版本，[3] 固件版本",
+      "validation": "S 为 36 左或 37 右。先合并分片，再按精确长度及 SUM8 解析",
+      "evidence": "3b7c、b61f",
+      "models": [
+        "YCY-XNQ-V1"
+      ],
+      "group": "吸奶器",
+      "doc": "Bluetooth/吸奶器.md"
+    },
+    {
+      "section": "BREAST",
+      "role": "吸奶器",
+      "prefix": "S 22",
+      "name": "通道状态",
+      "length": 7,
+      "fields": "[2] 振动，[3] 摆动，[4–5] 目标压力原值 Pa，超过 30000 丢弃",
+      "validation": "S 为 36 左或 37 右。先合并分片，再按精确长度及 SUM8 解析",
+      "evidence": "3b7c、b61f",
+      "models": [
+        "YCY-XNQ-V1"
+      ],
+      "group": "吸奶器",
+      "doc": "Bluetooth/吸奶器.md"
+    },
+    {
+      "section": "BREAST",
+      "role": "吸奶器",
+      "prefix": "S 32",
+      "name": "分侧压力",
+      "length": 8,
+      "fields": "[2–3] 未校零压力 Pa，超过 30000 丢弃。[4–6] 必须全零",
+      "validation": "S 为 36 左或 37 右。先合并分片，再按精确长度及 SUM8 解析。3b7c 在保留位非零时移一字节重试，压力越界时丢弃整帧。两端按相同的分片规则重组",
+      "evidence": "3b7c、b61f。双端 3b7c / 5e1d",
+      "models": [
+        "YCY-XNQ-V1"
+      ],
+      "group": "吸奶器",
+      "doc": "Bluetooth/吸奶器.md"
+    },
+    {
+      "section": "BREAST",
+      "role": "吸奶器",
+      "prefix": "S 33",
+      "name": "ADC",
+      "length": 7,
+      "fields": "[2–5] 32 位无符号大端值，非夹力。真实标定关系未知",
+      "validation": "S 为 36 左或 37 右。先合并分片，再按精确长度及 SUM8 解析",
+      "evidence": "3b7c、b61f",
+      "models": [
+        "YCY-XNQ-V1"
+      ],
+      "group": "吸奶器",
+      "doc": "Bluetooth/吸奶器.md"
+    }
+  ]
+}
